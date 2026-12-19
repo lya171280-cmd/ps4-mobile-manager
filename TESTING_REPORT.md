@@ -101,7 +101,7 @@ QA is `com.ps4mobile.manager.qa`, launcher label **PS4 MOBILE MANAGER QA**. The 
 7. Create a QA-only device profile such as `QA fixture` with `192.0.2.10:12800`. Restart and confirm persistence, edit it, restart to verify the edit, and remove it. Do not press the connection test or connect to, reconfigure, or modify your PS4.
 8. Reopen QA and confirm final library/profile state. Optionally open the original app read-only to confirm its existing entries are still present; do not edit them. Report any crashes, freezes, failed steps, and checks not performed.
 
-Physical Redmi results have not been collected for this QA build.
+Physical Redmi results had not been collected at this milestone; see Task 10 for the later user report.
 
 [Initial Task 07 workflow](https://github.com/lya171280-cmd/ps4-mobile-manager/actions/runs/50479442947) passed debug assembly, JVM tests, lint and QA assembly. APK verification initially rejected the SDK tool's `allowBackup=false` text representation because the assertion expected a numeric format; the packaged manifest actually had backup disabled. The parser now accepts the exact textual or typed false value. No emulator test or QA upload ran in that attempt.
 
@@ -137,3 +137,26 @@ The emulator workflow checks package, certificate and increasing version codes b
 [Green GitHub Actions run 50481644539](https://github.com/lya171280-cmd/ps4-mobile-manager/actions/runs/50481644539) tested `41ad5ff4d367c98ca04a86e70043351a2a26ddf2`. Both APKs had ID `com.ps4mobile.manager`, code `1 → 3`, and the same verified **CI-only** signer SHA-256 `71c4ce753fce8f9a1cb9dae3d812fd5fcfae8d264947c8372212358b135df4d8`. The gate rejected a non-increasing version. API 35 successfully installed the candidate in place, launched it, and preserved `[ar]`, the imported Room record and readable persisted URI grant; the fixture bytes matched. The v1→v2 schema and integrity checks and QA isolation also passed.
 
 Debug, QA and instrumentation APK assembly passed; five JVM tests, one separately executed pre-update instrumentation test and four post-update connected tests passed, with zero failures or skips. Lint: zero errors, 16 warnings. [Download verification reports](https://github.com/lya171280-cmd/ps4-mobile-manager/actions/runs/50481644539/artifacts/17307831103). No production update or user-device operation was performed. No production signing identity has been verified.
+
+## Task 10: user-observed physical Redmi QA results
+
+The user reported the following manual QA results on a **Redmi Note 13 Pro 4G** running the isolated QA app (`com.ps4mobile.manager.qa`). These are user observations on a physical phone, separate from the previously recorded emulator and CI evidence.
+
+| # | Physical Redmi check | User-reported result |
+|---|---|---|
+| 1 | QA app installed and launched successfully | Passed |
+| 2 | Cold launch | Passed |
+| 3 | Dashboard | Passed |
+| 4 | All six navigation destinations open | Passed |
+| 5 | Arabic selection and RTL layout persist after restart | Passed |
+| 6 | Disposable PKG import | Passed |
+| 7 | Library entries persist after app restart | Passed |
+| 8 | Filename search and sorting by name and size | Passed |
+| 9 | Duplicate URI/file selection handling | Passed |
+| 10 | Removing a library entry leaves the original file intact | Passed |
+| 11 | Unavailable-file detection and reauthorization: the app showed the file as unavailable, and access returned after reselecting it | Passed |
+| 12 | Dummy PS4 profile creation, editing, persistence after restart, and deletion | Passed |
+
+**Installation exception:** The user reported accidentally deleting the original production app (`com.ps4mobile.manager`) while attempting to install QA. Physical side-by-side installation and preservation of the original installation are **not verified and are not marked passed**. QA installation success does not imply that the original app or its data was recovered. Side-by-side installation passed only in the previously documented emulator run. Production signing and update continuity remain blocked: the original signing identity was not verified or recovered, and the QA package is not a production update path.
+
+No real PS4 connection, transfer, or PKG installation was tested. No new CI run or physical test was performed by the assistant for this documentation update.

@@ -31,12 +31,18 @@ Task 3 replaces the failing standalone SAF fixture implementation without changi
 
 ## Task 07: isolated QA package
 
-`com.ps4mobile.manager.qa` is a parallel-install debug build with its own sandbox and the same Room schema. Existing `com.ps4mobile.manager` is unchanged as an application ID. Physical Redmi validation is pending; use the test-only checklist in `TESTING_REPORT.md`. Do not use this APK to update an existing installation.
+`com.ps4mobile.manager.qa` is a parallel-install debug build with its own sandbox and the same Room schema. Existing `com.ps4mobile.manager` is unchanged as an application ID. See Task 10 below for the user-observed physical results and installation exception. Do not use this APK to update an existing installation.
 
-**Task 07 verification:** The QA APK was installed and cold-launched alongside the existing package on the API 35 emulator, under a separate UID with no read access to the existing database. Its database was initialized separately and the existing database hash was unchanged. All debug regression gates passed. Real Redmi checklist results remain pending.
+**Task 07 verification:** The QA APK was installed and cold-launched alongside the existing package on the API 35 emulator, under a separate UID with no read access to the existing database. Its database was initialized separately and the existing database hash was unchanged. All debug regression gates passed. Side-by-side installation was verified on the emulator only; see Task 10 for the physical installation exception.
 
 ## Task 08: permanent signing status
 
 Production ID remains `com.ps4mobile.manager`. Production update distribution is **blocked**: the installed certificate and corresponding original private key have not been verified or recovered. Debug and temporary QA artifacts are test-only. See [signing policy](SIGNING_POLICY.md); no replacement identity was created and no production APK was published.
 
 The API 35 emulator verified that a same-signer in-place update preserves an imported document record, its real persisted read grant and Arabic locale. That result does not change the production signing blocker or establish Redmi update compatibility.
+
+## Task 10: physical Redmi QA results
+
+- **Passed, user-observed on Redmi Note 13 Pro 4G:** QA installation, cold launch, Dashboard, all six destinations, Arabic and RTL persistence, disposable PKG import and library persistence, filename search and name/size sorting, duplicate selection handling, index-only removal with the source intact, unavailable-file detection and reauthorization, and dummy device profile create/edit/restart persistence/delete.
+- **Not verified on Redmi:** QA coexistence with the original app. The user accidentally deleted the original production app during the installation attempt. The earlier positive coexistence evidence is emulator-only. Recovery of the original app's data was not verified.
+- **Still blocked or untested:** Production signing and update continuity remain blocked; QA is not proof of a production update path. No real PS4 connectivity, transfer, or installation was tested.

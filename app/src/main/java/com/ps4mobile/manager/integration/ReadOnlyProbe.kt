@@ -13,6 +13,7 @@ import org.json.JSONObject
 import java.io.IOException
 import java.io.InterruptedIOException
 import java.net.ConnectException
+import java.net.InetAddress
 import java.net.NoRouteToHostException
 import java.net.UnknownHostException
 import java.util.concurrent.TimeUnit
@@ -49,8 +50,8 @@ internal interface Ps4ConnectionAdapter {
     suspend fun check(endpoint: ConsoleEndpoint): ProbeResult
 }
 
-private val lanDns = Dns { host ->
-    Dns.SYSTEM.lookup(host).filter { address ->
+private val lanDns = object : Dns {
+    override fun lookup(hostname: String): List<InetAddress> = Dns.SYSTEM.lookup(hostname).filter { address ->
         address.isSiteLocalAddress || address.isLinkLocalAddress || address.isLoopbackAddress ||
             (address.address.size == 16 && (address.address[0].toInt() and 0xfe) == 0xfc)
     }.ifEmpty { throw UnknownHostException("No local address") }

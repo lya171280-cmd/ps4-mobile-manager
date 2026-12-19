@@ -44,3 +44,4 @@ adb shell dumpsys package com.ps4mobile.manager.test > app/build/upgrade-evidenc
 adb shell dumpsys activity providers > app/build/upgrade-evidence/providers.txt
 trap 'adb logcat -d -t 2000 > app/build/upgrade-evidence/emulator-logcat.txt' EXIT
 ./gradlew --no-daemon :app:connectedDebugAndroidTest --stacktrace -Pandroid.testInstrumentationRunnerArguments.upgradeFixture=true
+bash ci/check-qa-coexistence.sh

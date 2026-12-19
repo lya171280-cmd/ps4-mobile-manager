@@ -85,3 +85,20 @@ The fixture now uses Java without a Kotlin runtime dependency in its standalone 
 `apksigner` verified the matching baseline and candidate certificate SHA-256 `0275bbf750be32bead5b07f788fda3a16360b124ce14c15b27932ab25750635e`. The in-place emulator upgrade retained `[ar]`. This signer differs from previous CI artifact signers; do not replace or uninstall a user's current installation for this test. No real-device or console tests were performed in Task 3.
 
 [APK artifact](https://github.com/lya171280-cmd/ps4-mobile-manager/actions/runs/50475007032/artifacts/17304757658) (APK SHA-256 `ce79dbaf54f1d95ee97792b99a805084fd13e599ac2fe7fb8a7a3f470ddd9024`) · [Test reports and emulator diagnostics](https://github.com/lya171280-cmd/ps4-mobile-manager/actions/runs/50475007032/artifacts/17305070805).
+
+## Task 07: parallel-install Redmi QA build
+
+QA is `com.ps4mobile.manager.qa`, launcher label **PS4 MOBILE MANAGER QA**. The existing app ID remains `com.ps4mobile.manager`. The QA build reuses the production Room schema and app code; Android's separate package sandbox provides a separate `library.db`, locale/settings and URI-grant identity. Backup remains disabled. QA uses the existing CI default debug signing configuration; no signing secrets, keystores, or private keys are included in the project or artifacts. Do not interpret CI signing as continuity with a prior APK. The CI script verifies APK identity, certificate and SHA-256, then verifies side-by-side installation and database isolation on the disposable emulator before publishing the QA APK.
+
+### Redmi Note 13 Pro 4G — manual QA only
+
+1. Download the `ps4-mobile-manager-redmi-qa` artifact and extract `app-qa.apk`. If Android asks to update or replace the existing app, or an earlier QA app, cancel and report it. Do not uninstall either app or clear app data. Confirm the original icon is still present and that **PS4 MOBILE MANAGER QA** is a separate icon.
+2. Launch **QA** only. Confirm Dashboard opens and the library starts empty on a first install. Visit all six destinations; check that navigation and scrolling stay responsive, with no crash or freeze.
+3. In Settings select Arabic. Fully close and reopen **QA**; confirm the Arabic selection and RTL layout. Optionally switch back to English and check LTR again.
+4. Make independent, disposable `.pkg` test files in a separate phone folder. The library indexes metadata, so small synthetic files with a `.pkg` extension suffice. Import only these files through the picker; vary names and sizes, and keep a copy of each fixture. Reopen QA and confirm entries persist. Test filename searches, both sort modes and duplicate selection. If validating the page boundary, import at least 51 disposable entries individually, clear the search and verify Next/Previous; otherwise report pagination as not tested.
+5. Use **Remove from library** on one disposable indexed entry only. Verify the row disappears but the fixture is still present with the same size and contents. Do not select or remove a personal entry in either app.
+6. Use another disposable fixture for SAF recovery. Confirm **Check access again** reports readable. Move or temporarily hide only the test fixture so its provider no longer resolves the indexed URI. Recheck access; verify the unavailable row stays visible. Re-select the fixture using **Select document again** and verify read access and persistence after restart. Some providers keep a URI valid after moving a file; if it never becomes inaccessible, record recovery as not reproduced on that provider. Never revoke all app data or manipulate personal files.
+7. Create a QA-only device profile such as `QA fixture` with `192.0.2.10:12800`. Restart and confirm persistence, edit it, restart to verify the edit, and remove it. Do not press the connection test or connect to, reconfigure, or modify your PS4.
+8. Reopen QA and confirm final library/profile state. Optionally open the original app read-only to confirm its existing entries are still present; do not edit them. Report any crashes, freezes, failed steps, and checks not performed.
+
+Physical Redmi results have not been collected for this QA build.

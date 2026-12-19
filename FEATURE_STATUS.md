@@ -28,3 +28,7 @@ Verified on the API 35 emulator: same-signer v1→v2 in-place upgrade, seeded PK
 Task 3 replaces the failing standalone SAF fixture implementation without changing production document permissions. The connected run, not mock results, is the authority for whether recovery is verified. System picker and real-device upgrade testing remain separate.
 
 **Task 3 result:** The API 35 emulator verified provider-backed persisted grants, document unavailability, Android-enforced revocation, recovery with a new URI, and index-only removal with original byte preservation. The full connected suite passed (4/4). System picker UI, third-party providers, physical-device upgrade, and real PS4 compatibility are not covered by this result.
+
+## Task 07: isolated QA package
+
+`com.ps4mobile.manager.qa` is a parallel-install debug build with its own sandbox and the same Room schema. Existing `com.ps4mobile.manager` is unchanged as an application ID. Physical Redmi validation is pending; use the test-only checklist in `TESTING_REPORT.md`. Do not use this APK to update an existing installation.

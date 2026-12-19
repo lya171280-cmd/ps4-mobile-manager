@@ -36,3 +36,8 @@
 - Removed the test provider's dependency on Kotlin runtime classes in its standalone process. The recovery test checks Android-enforced revocation, a newly persisted URI, transactional index replacement and unchanged original bytes.
 
 - Verified the Task 3 CI run: five JVM tests and four connected emulator tests passed, including the previously failing Android SAF grant and recovery scenario.
+
+## Phase 2 / Task 4
+
+- Added a separate **PS4 MOBILE MANAGER QA** package and side-by-side emulator verification gate. Existing app identity and Room schema are unchanged.
+- Added APK identity, certificate and checksum evidence, and a Redmi checklist using only disposable test data. No transfer or installation functionality added.

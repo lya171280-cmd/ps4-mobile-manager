@@ -2,7 +2,7 @@
     <queries><package android:name="com.ps4mobile.manager" /></queries>
     <application>
         <provider android:name="com.ps4mobile.manager.storage.GrantFixtureProvider"
-            android:authorities="com.ps4mobile.manager.test.grantfixture"
+            android:authorities="${applicationId}.grantfixture"
             android:exported="true" android:grantUriPermissions="true">
             <path-permission android:path="/test.pkg"
                 android:readPermission="android.permission.MANAGE_DOCUMENTS"

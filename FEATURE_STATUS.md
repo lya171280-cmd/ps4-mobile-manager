@@ -46,3 +46,7 @@ The API 35 emulator verified that a same-signer in-place update preserves an imp
 - **Passed, user-observed on Redmi Note 13 Pro 4G:** QA installation, cold launch, Dashboard, all six destinations, Arabic and RTL persistence, disposable PKG import and library persistence, filename search and name/size sorting, duplicate selection handling, index-only removal with the source intact, unavailable-file detection and reauthorization, and dummy device profile create/edit/restart persistence/delete.
 - **Not verified on Redmi:** QA coexistence with the original app. The user accidentally deleted the original production app during the installation attempt. The earlier positive coexistence evidence is emulator-only. Recovery of the original app's data was not verified.
 - **Still blocked or untested:** Production signing and update continuity remain blocked; QA is not proof of a production update path. No real PS4 connectivity, transfer, or installation was tested.
+
+## Phase 3 / Task 1: read-only PS4 connection
+
+Manual NextGen system probing now includes timed HTTP evidence, clearer connection errors, cancellation, explicit retry and redacted diagnostics. It is implemented and tested by CI only when confirmed in the test report; no real console validation has been received. Firmware, GoldHEN and installation compatibility remain `NotChecked`. Production update signing remains blocked; use only isolated QA for physical testing. No scan, payload, transfer, or installation feature was added.

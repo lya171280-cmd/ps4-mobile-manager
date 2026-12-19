@@ -47,4 +47,12 @@
     <string name="probe_available">يُبلغ العنوان عن NextGen، لكن هويته غير موثّقة.</string>
     <string name="reported_version">الإصدار المُبلّغ عنه: %1$s</string>
     <string name="install_unknown">التثبيت وتوافق البرنامج الثابت: لم يُفحصا.</string>
+    <string name="probe_cancelled">أُلغي فحص الاتصال.</string>
+    <string name="probe_address">تعذّر تحديد عنوان محلي للمضيف.</string>
+    <string name="probe_refused">رُفض الاتصال. تحقّق من المنفذ ومن أن الخدمة تستمع عليه.</string>
+    <string name="probe_bad_response">استجاب HTTP لكن المحتوى لا يطابق استجابة نظام NextGen المتوقعة.</string>
+    <string name="probe_latency">زمن وصول استجابة HTTP: %1$d مللي ثانية</string>
+    <string name="probe_http">حالة HTTP: %1$d</string>
+    <string name="firmware_unknown">إصدار النظام وGoldHEN: لم يُفحصا.</string>
+    <string name="probe_retry">إعادة فحص الاتصال</string>
 </resources>

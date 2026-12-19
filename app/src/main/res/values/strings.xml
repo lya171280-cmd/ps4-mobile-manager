@@ -47,4 +47,12 @@
     <string name="probe_available">Endpoint reports NextGen. Its identity is not authenticated.</string>
     <string name="reported_version">Reported version: %1$s</string>
     <string name="install_unknown">Installation and firmware compatibility: not checked.</string>
+    <string name="probe_cancelled">Connection check cancelled.</string>
+    <string name="probe_address">Address could not be resolved to a local endpoint.</string>
+    <string name="probe_refused">Connection refused. Check the port and whether the service is listening.</string>
+    <string name="probe_bad_response">HTTP responded, but its content did not match the expected NextGen system response.</string>
+    <string name="probe_latency">Time to HTTP response: %1$d ms</string>
+    <string name="probe_http">HTTP status: %1$d</string>
+    <string name="firmware_unknown">Firmware and GoldHEN version: not checked.</string>
+    <string name="probe_retry">Retry connection check</string>
 </resources>

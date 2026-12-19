@@ -1,6 +1,6 @@
 # Testing report
 
-- Gradle wrapper downloaded and started Gradle 8.11.1. No successful debug build or launch has been observed.
+- Gradle wrapper downloaded and started Gradle 8.11.1. The initial attempt did not produce an APK; see the successful CI evidence below. No launch was verified.
 - This workspace has no configured Android SDK. No emulator or real PS4 testing was performed.
 - Upstream repository README, API headings, release metadata and license metadata were checked. No PS4 endpoint was contacted.
 
@@ -19,3 +19,7 @@
 The JVM regression test covers the NextGen adapter's `NotChecked` result only. It does not verify Android startup, navigation, locale behavior, persisted SAF grants, Room persistence, or original-file integrity. Those require a device or emulator; this workspace has no emulator or `/dev/kvm` available.
 
 [First stabilization run](https://github.com/lya171280-cmd/ps4-mobile-manager/actions/runs/50468309893): SDK setup and toolchain verification passed. Assembly stopped during Gradle configuration because the runner could not resolve the KSP `2.1.21-2.0.1` plugin marker. No APK was generated; tests and lint were skipped. The follow-up uses KSP `2.1.21-2.0.2` for Kotlin 2.1.21 and checks Maven Central first for plugin resolution.
+
+## Verified build evidence
+
+[Successful run 50468433626](https://github.com/lya171280-cmd/ps4-mobile-manager/actions/runs/50468433626), code commit `51bef47a06ccf570cb948b8bc54480e55b07d2d5`: `assembleDebug`, `testDebugUnitTest`, and `lintDebug` all succeeded. The downloaded XML report records one JVM test, zero skipped, zero failures and zero errors. The downloaded [APK artifact](https://github.com/lya171280-cmd/ps4-mobile-manager/actions/runs/50468433626/artifacts/17301639555) contains `app-debug.apk` (11,625,032 bytes, SHA-256 `fb33446b8de90ce2e6f322aad0aa688c1cd9c186375c4fb56c8b43171df2f023`). [Verification reports](https://github.com/lya171280-cmd/ps4-mobile-manager/actions/runs/50468433626/artifacts/17302231356) contain the full lint and test output. No runtime/device acceptance is implied.

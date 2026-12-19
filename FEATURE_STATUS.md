@@ -10,3 +10,4 @@
 | URL downloading, background jobs, local HTTP, console discovery | Planned; no working controls exposed |
 | Credential store, backup/recovery and performance | Deferred; no credentials collected |
 | GitHub | Phase 1 foundation published; see Actions for stabilization build status |
+| Debug build, JVM test, lint | Verified in GitHub Actions; Android runtime acceptance remains pending |

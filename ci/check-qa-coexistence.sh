@@ -7,6 +7,7 @@ mkdir -p "$(dirname "$out")"
 exec > >(tee "$out") 2>&1
 # This script is for the disposable CI emulator only.
 adb -e shell am force-stop "$prod"
+adb -e shell run-as "$prod" test -f databases/library.db
 old_db=$(adb -e exec-out run-as "$prod" cat databases/library.db | sha256sum)
 adb -e shell pm path "$prod"
 adb -e install app/build/outputs/apk/qa/app-qa.apk

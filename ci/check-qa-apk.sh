@@ -20,7 +20,7 @@ qa = (out/'app-qa.apk.manifest.txt').read_text()
 prod = (out/'app-debug.apk.manifest.txt').read_text()
 assert 'sharedUserId' not in qa and 'sharedUserId' not in prod
 assert 'GrantFixtureProvider' not in qa and '.test.grantfixture' not in qa
-assert re.search(r'allowBackup[^\n]+0x0(?:\s|$)', qa), 'QA must not enable backup'
+assert re.search(r'allowBackup[^\n]*=(?:false|\(type 0x12\)0x0)(?:\s|$)', qa), 'QA must not enable backup'
 def authorities(xml):
     return set(re.findall(r'authorities[^\n]*?="([^"\n]+)"', xml))
 qa_auth = authorities(qa)

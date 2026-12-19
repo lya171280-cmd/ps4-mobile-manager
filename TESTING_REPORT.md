@@ -102,3 +102,5 @@ QA is `com.ps4mobile.manager.qa`, launcher label **PS4 MOBILE MANAGER QA**. The 
 8. Reopen QA and confirm final library/profile state. Optionally open the original app read-only to confirm its existing entries are still present; do not edit them. Report any crashes, freezes, failed steps, and checks not performed.
 
 Physical Redmi results have not been collected for this QA build.
+
+[Initial Task 07 workflow](https://github.com/lya171280-cmd/ps4-mobile-manager/actions/runs/50479442947) passed debug assembly, JVM tests, lint and QA assembly. APK verification initially rejected the SDK tool's `allowBackup=false` text representation because the assertion expected a numeric format; the packaged manifest actually had backup disabled. The parser now accepts the exact textual or typed false value. No emulator test or QA upload ran in that attempt.

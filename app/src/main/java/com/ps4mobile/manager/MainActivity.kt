@@ -29,6 +29,7 @@ import com.ps4mobile.manager.storage.Documents
 import com.ps4mobile.manager.storage.Settings
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
+import com.ps4mobile.manager.transfer.TransferCenter
 
 private enum class Page(val title: Int, val summary: Int) {
     Dashboard(R.string.dashboard, R.string.dashboard_info), Library(R.string.library, R.string.library_info),
@@ -125,6 +126,7 @@ class MainActivity : AppCompatActivity() {
                                                 TextButton(enabled = packages.size > 50, onClick = { pageNumber++ }) { Text(stringResource(R.string.next)) }
                                             } }
                                         }
+                                        Page.Transfers -> item { TransferCenter(devices) }
                                         Page.Devices -> item {
                                             DeviceSection(devices, probe, { profile -> actions.launch { db.devices().save(profile) }; Unit }, { profile -> actions.launch { db.devices().remove(profile) }; Unit })
                                         }

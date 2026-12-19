@@ -8,7 +8,7 @@ android {
     namespace = "com.ps4mobile.manager"
     compileSdk = 36
     buildToolsVersion = "35.0.0"
-    defaultConfig { applicationId = "com.ps4mobile.manager"; minSdk = 26; targetSdk = 36; versionCode = 6; versionName = "0.3.2"; testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner" }
+    defaultConfig { applicationId = "com.ps4mobile.manager"; minSdk = 26; targetSdk = 36; versionCode = 7; versionName = "0.4.0"; testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner" }
     buildTypes {
         create("qa") {
             initWith(getByName("debug"))
@@ -32,6 +32,12 @@ android {
             initWith(getByName("debug"))
             applicationIdSuffix = ".goldheninputqa"
             versionNameSuffix = "-goldheninputqa"
+            matchingFallbacks += listOf("debug")
+        }
+        create("ftpTransferQa") {
+            initWith(getByName("debug"))
+            applicationIdSuffix = ".ftptransferqa"
+            versionNameSuffix = "-ftptransferqa"
             matchingFallbacks += listOf("debug")
         }
     }

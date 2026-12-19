@@ -57,4 +57,5 @@ bash ci/check-qa-coexistence.sh
 bash ci/check-connectiontest-coexistence.sh
 bash ci/check-goldhenqa-coexistence.sh
 bash ci/check-goldheninputqa-coexistence.sh
+bash ci/check-ftptransferqa-coexistence.sh
 ./gradlew --no-daemon :app:connectedDebugAndroidTest --stacktrace -Pandroid.testInstrumentationRunnerArguments.upgradeFixture=true -Pandroid.testInstrumentationRunnerArguments.notClass="$seed_class"

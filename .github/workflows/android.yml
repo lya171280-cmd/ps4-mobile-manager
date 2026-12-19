@@ -47,6 +47,10 @@ jobs:
         run: |
           ./gradlew --no-daemon :app:assembleGoldhenInputQa --stacktrace
           bash ci/check-goldheninputqa-apk.sh
+      - name: Assemble and verify isolated FTP Transfer QA APK
+        run: |
+          ./gradlew --no-daemon :app:assembleFtpTransferQa --stacktrace
+          bash ci/check-ftptransferqa-apk.sh
       - name: Upload nonproduction debug APK
         uses: actions/upload-artifact@v4
         with:
@@ -103,6 +107,12 @@ jobs:
         with:
           name: ps4-mobile-manager-goldhen-input-qa
           path: app/build/goldhen-input-qa-artifact/app-goldhen-input-qa.apk
+          if-no-files-found: error
+      - name: Upload verified FTP Transfer QA APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: ps4-mobile-manager-ftp-transfer-qa
+          path: app/build/ftp-transfer-qa-artifact/app-ftp-transfer-qa.apk
           if-no-files-found: error
       - name: Upload available verification reports
         if: ${{ always() }}

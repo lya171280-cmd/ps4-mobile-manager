@@ -70,3 +70,7 @@ GoldHEN service status now checks an unsolicited FTP greeting on a saved local I
 Direct IP/hostname and FTP port inputs replace the GoldHEN profile requirement. The FTP test remains disabled until both inputs pass validation, and NextGen profile fields are separate. Existing package IDs/data are unchanged; `com.ps4mobile.manager.goldheninputqa` is a temporary, separate QA package, not an update. Real console detection and production signing continuity are not established.
 
 **Task 14 verification:** CI passed the RTL Compose regression and FTP JVM suite, plus cold launch and isolation from the prior GoldHEN QA database on the emulator. Physical Redmi and PS4 behavior remains unverified for this build.
+
+## Task 15: native FTP transfer
+
+Transfer Center implements explicit SAF-to-FTP streaming, passive data connections, binary mode, server-advertised unique creation only, data-sync foreground progress/cancellation and local history. Transfers stay blocked unless the server advertises `STOU` and the selected directory reports create access; no real GoldHEN write has been verified. Pause, automatic retry, resume and remote hash verification are disabled. New APK is temporary `com.ps4mobile.manager.ftptransferqa`; existing package identities and signing blocker are unchanged. PKG installation is not implemented.

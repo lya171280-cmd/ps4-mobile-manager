@@ -13,3 +13,5 @@
 `com.ps4mobile.manager.connectiontest` is a temporary, separately installable test-only variant for the read-only connection check. It does not upgrade `com.ps4mobile.manager.qa` or the production package, and must never be positioned as a permanent user-facing release channel. Keep existing installations intact and cancel any replacement prompt.
 
 `com.ps4mobile.manager.goldhenqa` is an additional temporary test-only APK for native FTP greeting validation. It must install as a separate app, never as an update or substitute production channel. Cancel any replacement prompt and preserve existing QA/Connection Test data. This does not resolve production signing continuity.
+
+`com.ps4mobile.manager.ftptransferqa` is a parallel-install test APK for the FTP transfer engine. It is not an update to any prior package or a production release. Cancel any replacement prompt; preserve all earlier app installations and data.

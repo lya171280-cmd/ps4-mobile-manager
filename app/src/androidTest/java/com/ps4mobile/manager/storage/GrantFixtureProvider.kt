@@ -22,7 +22,9 @@ class GrantFixtureProvider : ContentProvider() {
     private val fixture get() = File(requireNotNull(context).filesDir, "test.pkg")
     override fun onCreate() = true
     override fun call(method: String, arg: String?, extras: Bundle?): Bundle {
-        check(Binder.getCallingUid() == 2000)
+        check(Binder.getCallingUid() in setOf(0, 2000))
+        val identity = Binder.clearCallingIdentity()
+        try {
         val ctx = requireNotNull(context)
         when (method) {
             "grant" -> {
@@ -36,6 +38,7 @@ class GrantFixtureProvider : ContentProvider() {
             else -> error("Unsupported test method")
         }
         return Bundle().apply { putBoolean("ok", true) }
+        } finally { Binder.restoreCallingIdentity(identity) }
     }
     override fun query(uri: Uri, projection: Array<out String>?, selection: String?, selectionArgs: Array<out String>?, sortOrder: String?): Cursor {
         require(uri == Companion.uri)

@@ -15,7 +15,7 @@ import org.junit.runner.RunWith
 class GrantRecoveryTest {
     private val instrumentation get() = InstrumentationRegistry.getInstrumentation()
     private fun provider(method: String) {
-        val cmd = "content call --uri content://${GrantFixtureProvider.AUTH} --method $method"
+        val cmd = "sh -c 'content call --uri content://${GrantFixtureProvider.AUTH}/control --method $method 2>&1'"
         val output = ParcelFileDescriptor.AutoCloseInputStream(instrumentation.uiAutomation.executeShellCommand(cmd))
             .bufferedReader().use { it.readText() }
         assertTrue("Fixture method $method: $output", output.contains("ok=true"))

@@ -10,7 +10,8 @@ for apk in "$old" "$new"; do
   "$cert" verify --print-certs "$apk"
 done | tee app/build/upgrade-evidence/upgrade-signers.txt
 mapfile -t signers < <(awk '/Signer #1 certificate SHA-256 digest:/ {print $NF}' app/build/upgrade-evidence/upgrade-signers.txt)
-test "${#signers[@]}" -eq 2 && test "${signers[0]}" = "${signers[1]}"
+test "${#signers[@]}" -eq 2
+test "${signers[0]}" = "${signers[1]}"
 adb install "$old"
 schema=$(find "$baseline/app/schemas" -name 1.json -print -quit)
 python3 - "$schema" "$RUNNER_TEMP/upgrade-v1.db" <<'PY'

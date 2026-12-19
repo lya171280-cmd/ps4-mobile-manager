@@ -18,7 +18,7 @@ class UpgradeDeviceTest {
         assumeTrue(InstrumentationRegistry.getArguments().getString("upgradeFixture") == "true")
         val context = InstrumentationRegistry.getInstrumentation().targetContext
         Room.databaseBuilder(context, LibraryDatabase::class.java, "library.db")
-            .addMigrations(LibraryDatabase.MIGRATION_1_2).build().use { db ->
+            .addMigrations(LibraryDatabase.MIGRATION_1_2).build().withOpenRoom { db ->
                 assertEquals(listOf(PackageEntry("content://example.invalid/upgrade", "upgrade-fixture.pkg", 128)),
                     db.packages().observe("", false, 51, 0).first())
                 assertTrue(db.devices().observe().first().isEmpty()) // v1 had no device profiles.
@@ -30,7 +30,7 @@ class UpgradeDeviceTest {
                 db.devices().save(DeviceProfile(name = "Fixture", host = "console.local", port = 12800))
             }
         Room.databaseBuilder(context, LibraryDatabase::class.java, "library.db")
-            .addMigrations(LibraryDatabase.MIGRATION_1_2).build().use { reopened ->
+            .addMigrations(LibraryDatabase.MIGRATION_1_2).build().withOpenRoom { reopened ->
                 assertEquals("Fixture", reopened.devices().observe().first().single().name)
                 assertEquals("upgrade-fixture.pkg", reopened.packages().observe("", false, 51, 0).first().single().name)
             }

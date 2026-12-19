@@ -20,7 +20,7 @@ class LibraryDeviceTest {
         val bytes = byteArrayOf(3, 7, 12)
         original.writeBytes(bytes)
         try {
-            Room.inMemoryDatabaseBuilder(context, LibraryDatabase::class.java).build().use { db ->
+            Room.inMemoryDatabaseBuilder(context, LibraryDatabase::class.java).build().withOpenRoom { db ->
                 val dao = db.packages()
                 val entry = PackageEntry(original.toURI().toString(), original.name, bytes.size.toLong())
                 dao.save(entry)
@@ -34,7 +34,7 @@ class LibraryDeviceTest {
     }
 
     @Test fun missingGrantAndConflictingReplacementDoNotDropOldEntry() = runBlocking {
-        Room.inMemoryDatabaseBuilder(context, LibraryDatabase::class.java).build().use { db ->
+        Room.inMemoryDatabaseBuilder(context, LibraryDatabase::class.java).build().withOpenRoom { db ->
             val dao = db.packages()
             val old = PackageEntry("content://example.invalid/old", "old.pkg", null)
             val duplicate = PackageEntry("content://example.invalid/duplicate", "duplicate.pkg", null)

@@ -5,6 +5,7 @@ import androidx.room.Room
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import com.ps4mobile.manager.library.LibraryDatabase
+import com.ps4mobile.manager.library.withOpenRoom
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.*
 import org.junit.Test
@@ -26,7 +27,7 @@ class GrantRecoveryTest {
         val docs = Documents(context.contentResolver)
         provider("grant")
         try {
-            Room.inMemoryDatabaseBuilder(context, LibraryDatabase::class.java).build().use { db ->
+            Room.inMemoryDatabaseBuilder(context, LibraryDatabase::class.java).build().withOpenRoom { db ->
                 val dao = db.packages()
                 val indexed = docs.import(uri)
                 dao.save(indexed)

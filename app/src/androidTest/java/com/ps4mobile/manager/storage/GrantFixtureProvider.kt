@@ -12,7 +12,7 @@ import android.os.ParcelFileDescriptor
 import android.provider.OpenableColumns
 import java.io.File
 
-/** Test APK only; grants are issued solely by the emulator shell. */
+/** Test APK only; control calls are restricted to the debug app under test. */
 class GrantFixtureProvider : ContentProvider() {
     companion object {
         const val AUTH = "com.ps4mobile.manager.test.grantfixture"
@@ -22,10 +22,10 @@ class GrantFixtureProvider : ContentProvider() {
     private val fixture get() = File(requireNotNull(context).filesDir, "test.pkg")
     override fun onCreate() = true
     override fun call(method: String, arg: String?, extras: Bundle?): Bundle {
-        check(Binder.getCallingUid() in setOf(0, 2000))
+        val ctx = requireNotNull(context)
+        check(Binder.getCallingUid() == ctx.packageManager.getPackageUid("com.ps4mobile.manager", 0))
         val identity = Binder.clearCallingIdentity()
         try {
-        val ctx = requireNotNull(context)
         when (method) {
             "grant" -> {
                 fixture.writeBytes(bytes)

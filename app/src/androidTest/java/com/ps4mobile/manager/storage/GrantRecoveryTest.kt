@@ -1,6 +1,6 @@
 package com.ps4mobile.manager.storage
 
-import android.os.ParcelFileDescriptor
+import android.net.Uri
 import androidx.room.Room
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
@@ -15,10 +15,9 @@ import org.junit.runner.RunWith
 class GrantRecoveryTest {
     private val instrumentation get() = InstrumentationRegistry.getInstrumentation()
     private fun provider(method: String) {
-        val cmd = "sh -c 'content call --uri content://${GrantFixtureProvider.AUTH}/control --method $method 2>&1'"
-        val output = ParcelFileDescriptor.AutoCloseInputStream(instrumentation.uiAutomation.executeShellCommand(cmd))
-            .bufferedReader().use { it.readText() }
-        assertTrue("Fixture method $method: $output", output.contains("ok=true"))
+        val uri = Uri.parse("content://${GrantFixtureProvider.AUTH}/control")
+        val reply = instrumentation.targetContext.contentResolver.call(uri, method, null, null)
+        assertTrue("Fixture method $method: $reply", reply?.getBoolean("ok") == true)
     }
 
     @Test fun persistedGrantLossMissingDocumentAndRecoveryKeepIndexAndSourceSafe() = runBlocking {

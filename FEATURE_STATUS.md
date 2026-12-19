@@ -52,3 +52,7 @@ The API 35 emulator verified that a same-signer in-place update preserves an imp
 Manual NextGen system probing now includes timed HTTP evidence, clearer connection errors, cancellation, explicit retry and redacted diagnostics. It is implemented and tested by CI only when confirmed in the test report; no real console validation has been received. Firmware, GoldHEN and installation compatibility remain `NotChecked`. Production update signing remains blocked; use only isolated QA for physical testing. No scan, payload, transfer, or installation feature was added.
 
 **Task 11 verification:** 10 JVM tests and five upgrade/library emulator instrumentation tests passed. The probe tests used loopback HTTP fixtures and an injected no-route failure, not an actual PS4. Physical Redmi-to-PS4 results remain pending.
+
+## Task 12: isolated Connection Test package
+
+`com.ps4mobile.manager.connectiontest` is an independent debug build carrying the unchanged Task 11 LAN probe. It is neither production nor a QA update. Explicit manual test/retry are the only probe triggers; no transfer or installation operations were added. Automated isolation/build evidence is recorded in `TESTING_REPORT.md`. Real-console results remain pending; production signing continuity remains blocked.

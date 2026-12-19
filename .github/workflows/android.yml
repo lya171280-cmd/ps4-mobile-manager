@@ -35,6 +35,10 @@ jobs:
         run: |
           ./gradlew --no-daemon :app:assembleQa --stacktrace
           bash ci/check-qa-apk.sh
+      - name: Assemble and verify isolated Connection Test APK
+        run: |
+          ./gradlew --no-daemon :app:assembleConnectionTest --stacktrace
+          bash ci/check-connectiontest-apk.sh
       - name: Upload nonproduction debug APK
         uses: actions/upload-artifact@v4
         with:
@@ -73,6 +77,12 @@ jobs:
         with:
           name: ps4-mobile-manager-redmi-qa
           path: app/build/outputs/apk/qa/app-qa.apk
+          if-no-files-found: error
+      - name: Upload verified Connection Test APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: ps4-mobile-manager-connection-test
+          path: app/build/connection-test-artifact/app-connection-test.apk
           if-no-files-found: error
       - name: Upload available verification reports
         if: ${{ always() }}

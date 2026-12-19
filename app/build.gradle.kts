@@ -8,7 +8,7 @@ android {
     namespace = "com.ps4mobile.manager"
     compileSdk = 36
     buildToolsVersion = "35.0.0"
-    defaultConfig { applicationId = "com.ps4mobile.manager"; minSdk = 26; targetSdk = 36; versionCode = 4; versionName = "0.3.0"; testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner" }
+    defaultConfig { applicationId = "com.ps4mobile.manager"; minSdk = 26; targetSdk = 36; versionCode = 5; versionName = "0.3.1"; testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner" }
     buildTypes {
         create("qa") {
             initWith(getByName("debug"))
@@ -20,6 +20,12 @@ android {
             initWith(getByName("debug"))
             applicationIdSuffix = ".connectiontest"
             versionNameSuffix = "-connectiontest"
+            matchingFallbacks += listOf("debug")
+        }
+        create("goldhenQa") {
+            initWith(getByName("debug"))
+            applicationIdSuffix = ".goldhenqa"
+            versionNameSuffix = "-goldhenqa"
             matchingFallbacks += listOf("debug")
         }
     }

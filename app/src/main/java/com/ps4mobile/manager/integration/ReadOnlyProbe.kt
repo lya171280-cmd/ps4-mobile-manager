@@ -63,6 +63,7 @@ internal class ReadOnlyProbe(private val client: OkHttpClient = foundationHttpCl
     .callTimeout(7, TimeUnit.SECONDS).retryOnConnectionFailure(false)
     .proxy(java.net.Proxy.NO_PROXY).connectionPool(ConnectionPool(0, 1, TimeUnit.SECONDS)).build()) : Ps4ConnectionAdapter {
     override suspend fun check(endpoint: ConsoleEndpoint): ProbeResult {
+        if (endpoint.port == 9090) return ProbeResult(ProbeState.INVALID_ENDPOINT)
         val url = try { systemUrl(endpoint.host, endpoint.port) }
         catch (_: IllegalArgumentException) { return ProbeResult(ProbeState.INVALID_ENDPOINT) }
         // Enqueue off the UI thread; cancelling the screen job interrupts the in-flight HTTP call.

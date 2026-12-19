@@ -43,9 +43,12 @@ internal fun DeviceSection(devices: List<DeviceProfile>, probe: Ps4ConnectionAda
         }
     }
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        GoldHenSection(devices)
+        HorizontalDivider()
+        Text(stringResource(R.string.nextgen_optional), style = MaterialTheme.typography.titleMedium)
         OutlinedTextField(name, { name = it.take(80) }, label = { Text(stringResource(R.string.device_name)) }, singleLine = true)
         OutlinedTextField(host, { host = it.take(253) }, label = { Text(stringResource(R.string.device_host)) }, singleLine = true)
-        OutlinedTextField(port, { port = it.take(5) }, label = { Text(stringResource(R.string.device_port)) }, singleLine = true)
+        OutlinedTextField(port, { port = it.take(5) }, label = { Text(stringResource(R.string.nextgen_port)) }, singleLine = true)
         if (!valid) Text(stringResource(R.string.invalid_endpoint))
         Button(enabled = valid, onClick = {
             save(DeviceProfile(id, name.trim(), host.trim(), port.toInt())); id = 0; name = ""; host = ""; port = "12800"

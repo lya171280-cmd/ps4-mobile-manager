@@ -39,6 +39,10 @@ jobs:
         run: |
           ./gradlew --no-daemon :app:assembleConnectionTest --stacktrace
           bash ci/check-connectiontest-apk.sh
+      - name: Assemble and verify isolated GoldHEN QA APK
+        run: |
+          ./gradlew --no-daemon :app:assembleGoldhenQa --stacktrace
+          bash ci/check-goldhenqa-apk.sh
       - name: Upload nonproduction debug APK
         uses: actions/upload-artifact@v4
         with:
@@ -83,6 +87,12 @@ jobs:
         with:
           name: ps4-mobile-manager-connection-test
           path: app/build/connection-test-artifact/app-connection-test.apk
+          if-no-files-found: error
+      - name: Upload verified GoldHEN QA APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: ps4-mobile-manager-goldhen-qa
+          path: app/build/goldhen-qa-artifact/app-goldhen-qa.apk
           if-no-files-found: error
       - name: Upload available verification reports
         if: ${{ always() }}

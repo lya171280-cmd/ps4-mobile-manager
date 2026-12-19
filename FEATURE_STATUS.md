@@ -58,3 +58,7 @@ Manual NextGen system probing now includes timed HTTP evidence, clearer connecti
 `com.ps4mobile.manager.connectiontest` is an independent debug build carrying the unchanged Task 11 LAN probe. It is neither production nor a QA update. Explicit manual test/retry are the only probe triggers; no transfer or installation operations were added. Automated isolation/build evidence is recorded in `TESTING_REPORT.md`. Real-console results remain pending; production signing continuity remains blocked.
 
 **Task 12 verification:** All CI gates passed. On the API 35 emulator, Connection Test cold-launched alongside QA with a separate UID and database; Android denied the cross-app QA database read and its hash did not change. This is emulator isolation evidence only. Real PS4 connectivity has not been tested.
+
+## Task 13: native GoldHEN foundation
+
+GoldHEN service status now checks an unsolicited FTP greeting on a saved local IP, default port 2121, without NextGen or FTP login. It sends no FTP commands. Optional NextGen remains separate; existing profiles and production/QA IDs are unchanged. Firmware, GoldHEN version and remote package installation remain `NotChecked`. `com.ps4mobile.manager.goldhenqa` is test-only. Actual automation results are recorded in `TESTING_REPORT.md`; no real PS4 confirmation has been reported.

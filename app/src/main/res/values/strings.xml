@@ -11,7 +11,7 @@
     <string name="library_info">Add a PKG from an Android document provider. This indexes the file without copying it or validating its contents.</string>
     <string name="transfers_info">Transfers are not enabled in Phase 1. No jobs are queued or running.</string>
     <string name="installer_info">NextGen integration is in preparation. Installation has not been tested on a console.</string>
-    <string name="devices_info">Save a known local endpoint and test it manually. No discovery or installation.</string>
+    <string name="devices_info">Test a saved local IP using native FTP. NextGen is optional.</string>
     <string name="settings_info">Choose the application language. Smart tools are not enabled in Phase 1.</string>
     <string name="add">Add PKG</string>
     <string name="empty">No packages indexed yet.</string>
@@ -55,4 +55,21 @@
     <string name="probe_http">HTTP status: %1$d</string>
     <string name="firmware_unknown">Firmware and GoldHEN version: not checked.</string>
     <string name="probe_retry">Retry connection check</string>
+    <string name="goldhen_title">GoldHEN service status</string>
+    <string name="goldhen_intro">Save a profile with the console\'s local IP below, then select it here. This test only reads the FTP greeting and sends no commands.</string>
+    <string name="goldhen_select">Select saved PS4 profile</string>
+    <string name="goldhen_port">FTP port (default 2121)</string>
+    <string name="goldhen_test">Test FTP greeting</string>
+    <string name="ftp_detected">FTP server: detected</string>
+    <string name="ftp_unknown">FTP server: unknown</string>
+    <string name="ftp_unavailable">FTP server: unavailable or not confirmed</string>
+    <string name="ftp_greeting_ok">Valid FTP 220 greeting received. This does not authenticate GoldHEN.</string>
+    <string name="ftp_input_error">Enter a local numeric IP and a valid FTP port. Do not use the NextGen, BinLoader, or Klog port.</string>
+    <string name="ftp_no_greeting">TCP connected, but FTP did not report readiness.</string>
+    <string name="ftp_malformed">TCP connected, but the FTP greeting was missing or malformed.</string>
+    <string name="ftp_tcp">TCP connection established.</string>
+    <string name="ftp_reply">FTP reply code: %1$d</string>
+    <string name="ftp_latency">Greeting response time: %1$d ms</string>
+    <string name="nextgen_optional">Optional NextGen and saved profiles</string>
+    <string name="nextgen_port">Optional NextGen port (default 12800)</string>
 </resources>

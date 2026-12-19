@@ -206,3 +206,17 @@ Production signing and update continuity remain blocked; a parallel QA/test pack
 API 35 emulator: the installed QA UID was 10211 and the Connection Test UID was 10212. Connection Test cold-launched, created its own database, and received `Permission denied` when it tried to read the QA database. QA remained installed at the same APK path and its database SHA-256 before and after was identical. No physical Redmi or real PS4 test was performed.
 
 [Connection Test APK](https://github.com/lya171280-cmd/ps4-mobile-manager/actions/runs/50487021171/artifacts/17310255115) · [Reports](https://github.com/lya171280-cmd/ps4-mobile-manager/actions/runs/50487021171/artifacts/17310280176). Package `com.ps4mobile.manager.connectiontest`. Debug certificate SHA-256 `31af56a04bd2b3947bc67b33a6783436c8411b4c3468130bf2a946fe9a420c5a`; APK SHA-256 `8a459cb7e0c8390db9eee5a36a87a5f96ce42766356c780450b59e0b7c986a2c` matched after download.
+
+## Task 13: native GoldHEN FTP greeting probe
+
+[GoldHEN's official repository](https://github.com/GoldHEN/GoldHEN) documents its FTP service on TCP `2121`, separate from BinLoader `9090` and Klog `3232`. The native adapter is independent of NextGen, whose HTTP port `12800` remains available only in its separately labeled existing integration. The FTP port is an independent field defaulting to 2121; it does not alter saved NextGen ports or Room records. Native checks require a saved local numeric IP and reject NextGen, BinLoader and Klog ports.
+
+The adapter reads the unsolicited FTP greeting on an explicit tap, following [RFC 959](https://www.rfc-editor.org/rfc/rfc959) single-line and multiline replies. A valid ready `220` detects an FTP-speaking endpoint, **not** an authenticated GoldHEN instance. The app sends zero application bytes: no `USER`, `PASS`, `QUIT`, file or write commands. The socket has a 2.5 s connect limit, 3 s read limit, 6 s overall limit, a 4 KiB greeting cap and cancellation that closes the socket. Diagnostics retain state, TCP reachability, reply code and timing only; no raw banner or private IP. GoldHEN version, firmware and remote package installation capability are `NotChecked`. No automatic network request is started on launch or profile selection.
+
+The new test-only package is `com.ps4mobile.manager.goldhenqa`, launcher label **PS4 MOBILE MANAGER GOLDHEN QA**. The other package IDs, data, and signing configuration are unchanged. CI builds the four variants, checks the GoldHEN QA package, namespaces, signer and checksum, and gates artifact upload on cold launch and QA database isolation in a disposable emulator. JVM probe tests use loopback FTP fixtures, never a PS4.
+
+### Physical test (pending)
+
+1. Install only the artifact `ps4-mobile-manager-goldhen-qa` as a new app. If Android asks to replace an app, **cancel**; do not uninstall or clear any app. Check that **PS4 MOBILE MANAGER GOLDHEN QA** appears separately.
+2. Use the same trusted LAN as the owned PS4. If GoldHEN FTP is already listening, save the console's local numeric IP under PS4 Devices, select that profile in **GoldHEN service status**, leave FTP port `2121` unless it is known to differ, and tap **Test FTP greeting**. Do not change console settings, use credentials, or launch or install anything. If FTP is not already enabled, report not tested or unavailable.
+3. Report detected/unavailable/unknown, TCP status, numeric reply and response time if shown. Do not share your private IP. An FTP result does not verify remote installation or firmware compatibility. Production update signing remains blocked.

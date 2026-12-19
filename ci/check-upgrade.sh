@@ -55,4 +55,5 @@ adb shell dumpsys activity providers > app/build/upgrade-evidence/providers.txt
 # AGP removes its test target from the disposable emulator during cleanup.
 bash ci/check-qa-coexistence.sh
 bash ci/check-connectiontest-coexistence.sh
+bash ci/check-goldhenqa-coexistence.sh
 ./gradlew --no-daemon :app:connectedDebugAndroidTest --stacktrace -Pandroid.testInstrumentationRunnerArguments.upgradeFixture=true -Pandroid.testInstrumentationRunnerArguments.notClass="$seed_class"

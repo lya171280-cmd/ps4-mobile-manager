@@ -11,7 +11,7 @@
     <string name="library_info">أضف حزمة PKG من مزوّد مستندات أندرويد. تُفهرس الحزمة دون نسخها أو التحقق من محتواها.</string>
     <string name="transfers_info">النقل غير متاح في المرحلة الأولى. لا توجد مهام مجدولة أو جارية.</string>
     <string name="installer_info">تكامل NextGen قيد التحضير. لم يُختبر التثبيت على جهاز PS4.</string>
-    <string name="devices_info">احفظ عنواناً محلياً معروفاً واختبره يدوياً. لا يوجد اكتشاف أو تثبيت.</string>
+    <string name="devices_info">افحص عنوان IP محلياً محفوظاً باستخدام FTP مباشرةً. NextGen اختياري.</string>
     <string name="settings_info">اختر لغة التطبيق. الأدوات الذكية غير متاحة في المرحلة الأولى.</string>
     <string name="add">إضافة حزمة PKG</string>
     <string name="empty">لم تُفهرس أي حزم بعد.</string>
@@ -55,4 +55,21 @@
     <string name="probe_http">حالة HTTP: %1$d</string>
     <string name="firmware_unknown">إصدار النظام وGoldHEN: لم يُفحصا.</string>
     <string name="probe_retry">إعادة فحص الاتصال</string>
+    <string name="goldhen_title">حالة خدمات GoldHEN</string>
+    <string name="goldhen_intro">احفظ ملفاً تعريفياً بعنوان IP المحلي للجهاز أدناه، ثم اختره هنا. يقرأ الفحص تحية FTP فقط ولا يرسل أوامر.</string>
+    <string name="goldhen_select">اختر ملف جهاز PS4 محفوظاً</string>
+    <string name="goldhen_port">منفذ FTP (الافتراضي ٢١٢١)</string>
+    <string name="goldhen_test">فحص تحية FTP</string>
+    <string name="ftp_detected">خادم FTP: تم رصده</string>
+    <string name="ftp_unknown">خادم FTP: غير معروف</string>
+    <string name="ftp_unavailable">خادم FTP: غير متاح أو غير مؤكّد</string>
+    <string name="ftp_greeting_ok">وصلت تحية FTP صحيحة بالرمز ٢٢٠. لا يؤكد ذلك هوية GoldHEN.</string>
+    <string name="ftp_input_error">أدخل عنوان IP محلياً رقمياً ومنفذ FTP صالحاً. لا تستخدم منفذ NextGen أو BinLoader أو Klog.</string>
+    <string name="ftp_no_greeting">تم اتصال TCP، لكن خادم FTP لم يعلن جاهزيته.</string>
+    <string name="ftp_malformed">تم اتصال TCP، لكن تحية FTP مفقودة أو غير صالحة.</string>
+    <string name="ftp_tcp">تم إنشاء اتصال TCP.</string>
+    <string name="ftp_reply">رمز استجابة FTP: %1$d</string>
+    <string name="ftp_latency">زمن استجابة التحية: %1$d مللي ثانية</string>
+    <string name="nextgen_optional">NextGen الاختياري والملفات التعريفية المحفوظة</string>
+    <string name="nextgen_port">منفذ NextGen الاختياري (الافتراضي ١٢٨٠٠)</string>
 </resources>

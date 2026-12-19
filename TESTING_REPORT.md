@@ -17,3 +17,5 @@
 [Original failed run](https://github.com/lya171280-cmd/ps4-mobile-manager/actions/runs/50467637406): the setup action executed `sdkmanager tools`, which logged `Warning: Failed to find package 'tools'` and exited 1 before Gradle ran. The license step completed; it was not the cause. The replacement workflow explicitly installs API 36 and Build Tools 35.0.0, and does not request the obsolete `tools` package.
 
 The JVM regression test covers the NextGen adapter's `NotChecked` result only. It does not verify Android startup, navigation, locale behavior, persisted SAF grants, Room persistence, or original-file integrity. Those require a device or emulator; this workspace has no emulator or `/dev/kvm` available.
+
+[First stabilization run](https://github.com/lya171280-cmd/ps4-mobile-manager/actions/runs/50468309893): SDK setup and toolchain verification passed. Assembly stopped during Gradle configuration because the runner could not resolve the KSP `2.1.21-2.0.1` plugin marker. No APK was generated; tests and lint were skipped. The follow-up uses KSP `2.1.21-2.0.2` for Kotlin 2.1.21 and checks Maven Central first for plugin resolution.

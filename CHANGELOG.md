@@ -48,3 +48,5 @@
 
 - Audited historical CI certificates and documented recovery, verification and release authorization. No production signing key or secrets were created or configured.
 - Added a package/signer/version gate and emulator checks for an actual imported fixture, its OS-persisted URI permission, and launch after upgrade. CI Debug artifacts are labeled test-only.
+
+- Verified the in-place debug update with a genuinely persisted URI grant on API 35. Five JVM and five emulator tests passed across the pre- and post-update stages. Production distribution remains blocked.

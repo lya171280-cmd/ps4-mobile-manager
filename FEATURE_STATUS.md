@@ -38,3 +38,5 @@ Task 3 replaces the failing standalone SAF fixture implementation without changi
 ## Task 08: permanent signing status
 
 Production ID remains `com.ps4mobile.manager`. Production update distribution is **blocked**: the installed certificate and corresponding original private key have not been verified or recovered. Debug and temporary QA artifacts are test-only. See [signing policy](SIGNING_POLICY.md); no replacement identity was created and no production APK was published.
+
+The API 35 emulator verified that a same-signer in-place update preserves an imported document record, its real persisted read grant and Arabic locale. That result does not change the production signing blocker or establish Redmi update compatibility.

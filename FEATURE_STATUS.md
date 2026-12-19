@@ -56,3 +56,5 @@ Manual NextGen system probing now includes timed HTTP evidence, clearer connecti
 ## Task 12: isolated Connection Test package
 
 `com.ps4mobile.manager.connectiontest` is an independent debug build carrying the unchanged Task 11 LAN probe. It is neither production nor a QA update. Explicit manual test/retry are the only probe triggers; no transfer or installation operations were added. Automated isolation/build evidence is recorded in `TESTING_REPORT.md`. Real-console results remain pending; production signing continuity remains blocked.
+
+**Task 12 verification:** All CI gates passed. On the API 35 emulator, Connection Test cold-launched alongside QA with a separate UID and database; Android denied the cross-app QA database read and its hash did not change. This is emulator isolation evidence only. Real PS4 connectivity has not been tested.

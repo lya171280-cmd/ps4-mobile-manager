@@ -198,3 +198,11 @@ The CI gate builds all three variants and retains the JVM and connected instrume
 3. Tap **Test read-only connection**. Report the status, HTTP code, response time and optional NextGen version, without posting the private IP. A matching system response proves only that the configured service reports NextGen. Firmware, GoldHEN and installation remain `NotChecked`. No PKG or other write request is sent.
 
 Production signing and update continuity remain blocked; a parallel QA/test package is not a production update path.
+
+### Verified Task 12 automation
+
+[Green run 50487021171](https://github.com/lya171280-cmd/ps4-mobile-manager/actions/runs/50487021171), tested commit `054c1b8a50eddcebdb27a7139f520fd1011ed928`: `assembleDebug`, `assembleQa`, `assembleConnectionTest`, `testDebugUnitTest`, `lintDebug`, `assembleDebugAndroidTest`, and `connectedDebugAndroidTest` all passed. XML confirms 10 JVM tests and 4 post-upgrade connected tests passed, zero failed or skipped; the separately executed pre-upgrade emulator test also passed. Lint reported zero errors and 16 warnings.
+
+API 35 emulator: the installed QA UID was 10211 and the Connection Test UID was 10212. Connection Test cold-launched, created its own database, and received `Permission denied` when it tried to read the QA database. QA remained installed at the same APK path and its database SHA-256 before and after was identical. No physical Redmi or real PS4 test was performed.
+
+[Connection Test APK](https://github.com/lya171280-cmd/ps4-mobile-manager/actions/runs/50487021171/artifacts/17310255115) · [Reports](https://github.com/lya171280-cmd/ps4-mobile-manager/actions/runs/50487021171/artifacts/17310280176). Package `com.ps4mobile.manager.connectiontest`. Debug certificate SHA-256 `31af56a04bd2b3947bc67b33a6783436c8411b4c3468130bf2a946fe9a420c5a`; APK SHA-256 `8a459cb7e0c8390db9eee5a36a87a5f96ce42766356c780450b59e0b7c986a2c` matched after download.

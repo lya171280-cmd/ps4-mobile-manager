@@ -104,3 +104,5 @@ QA is `com.ps4mobile.manager.qa`, launcher label **PS4 MOBILE MANAGER QA**. The 
 Physical Redmi results have not been collected for this QA build.
 
 [Initial Task 07 workflow](https://github.com/lya171280-cmd/ps4-mobile-manager/actions/runs/50479442947) passed debug assembly, JVM tests, lint and QA assembly. APK verification initially rejected the SDK tool's `allowBackup=false` text representation because the assertion expected a numeric format; the packaged manifest actually had backup disabled. The parser now accepts the exact textual or typed false value. No emulator test or QA upload ran in that attempt.
+
+[Second QA workflow](https://github.com/lya171280-cmd/ps4-mobile-manager/actions/runs/50479826513) verified the packaged QA identity, fingerprint and checksum and passed all five JVM and four connected tests. Coexistence was then blocked by AGP removing its target package during test cleanup on the disposable emulator (`run-as: unknown package`). The coexistence check now runs before connected-test cleanup. No QA artifact was released from the second workflow.

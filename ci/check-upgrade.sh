@@ -43,5 +43,6 @@ adb shell pm list instrumentation > app/build/upgrade-evidence/instrumentation-p
 adb shell dumpsys package com.ps4mobile.manager.test > app/build/upgrade-evidence/test-package.txt
 adb shell dumpsys activity providers > app/build/upgrade-evidence/providers.txt
 trap 'adb logcat -d -t 2000 > app/build/upgrade-evidence/emulator-logcat.txt' EXIT
-./gradlew --no-daemon :app:connectedDebugAndroidTest --stacktrace -Pandroid.testInstrumentationRunnerArguments.upgradeFixture=true
+# AGP removes its test target from the disposable emulator during cleanup.
 bash ci/check-qa-coexistence.sh
+./gradlew --no-daemon :app:connectedDebugAndroidTest --stacktrace -Pandroid.testInstrumentationRunnerArguments.upgradeFixture=true

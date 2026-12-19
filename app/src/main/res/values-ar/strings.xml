@@ -1,0 +1,22 @@
+<resources>
+    <string name="dashboard">لوحة التحكم</string>
+    <string name="library">مكتبة PKG</string>
+    <string name="transfers">مركز النقل</string>
+    <string name="installer">المثبّت</string>
+    <string name="devices">أجهزة PS4</string>
+    <string name="settings">الإعدادات والأدوات الذكية</string>
+    <string name="navigate">التنقل</string>
+    <string name="phase">المرحلة ٠١ / الأساس</string>
+    <string name="dashboard_info">ابدأ بإضافة حزمك التي تملكها قانونياً. تبقى الملفات الأصلية في مكانها.</string>
+    <string name="library_info">أضف حزمة PKG من مزوّد مستندات أندرويد. تُفهرس الحزمة دون نسخها أو التحقق من محتواها.</string>
+    <string name="transfers_info">النقل غير متاح في المرحلة الأولى. لا توجد مهام مجدولة أو جارية.</string>
+    <string name="installer_info">تكامل NextGen قيد التحضير. لم يُختبر التثبيت على جهاز PS4.</string>
+    <string name="devices_info">اكتشاف الأجهزة وفحص الاتصال غير متاحين في المرحلة الأولى.</string>
+    <string name="settings_info">اختر لغة التطبيق. الأدوات الذكية غير متاحة في المرحلة الأولى.</string>
+    <string name="add">إضافة حزمة PKG</string>
+    <string name="empty">لم تُفهرس أي حزم بعد.</string>
+    <string name="bytes">%1$d بايت</string>
+    <string name="unknown_size">الحجم غير متاح</string>
+    <string name="system">استخدام لغة النظام</string>
+    <string name="import_error">تعذرت فهرسة المستند. اختر ملف PKG قابلاً للقراءة من مزوّد يدعم الوصول الدائم.</string>
+</resources>

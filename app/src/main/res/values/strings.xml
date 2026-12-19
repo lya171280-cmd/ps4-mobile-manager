@@ -1,0 +1,22 @@
+<resources>
+    <string name="dashboard">Dashboard</string>
+    <string name="library">PKG Library</string>
+    <string name="transfers">Transfer Center</string>
+    <string name="installer">Installer</string>
+    <string name="devices">PS4 Devices</string>
+    <string name="settings">Settings &amp; Smart Tools</string>
+    <string name="navigate">Navigate</string>
+    <string name="phase">PHASE 01 / FOUNDATION</string>
+    <string name="dashboard_info">Start by adding your legally owned packages. Originals stay where they are.</string>
+    <string name="library_info">Add a PKG from an Android document provider. This indexes the file without copying it or validating its contents.</string>
+    <string name="transfers_info">Transfers are not enabled in Phase 1. No jobs are queued or running.</string>
+    <string name="installer_info">NextGen integration is in preparation. Installation has not been tested on a console.</string>
+    <string name="devices_info">Console discovery and connectivity checks are not enabled in Phase 1.</string>
+    <string name="settings_info">Choose the application language. Smart tools are not enabled in Phase 1.</string>
+    <string name="add">Add PKG</string>
+    <string name="empty">No packages indexed yet.</string>
+    <string name="bytes">%1$d bytes</string>
+    <string name="unknown_size">Size unavailable</string>
+    <string name="system">Use system language</string>
+    <string name="import_error">Could not index this document. Select a readable PKG file from a provider that supports persistent access.</string>
+</resources>

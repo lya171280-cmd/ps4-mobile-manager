@@ -34,3 +34,5 @@
 
 - Captured compiled manifests, package/provider registration and emulator diagnostics for the Android SAF test.
 - Removed the test provider's dependency on Kotlin runtime classes in its standalone process. The recovery test checks Android-enforced revocation, a newly persisted URI, transactional index replacement and unchanged original bytes.
+
+- Verified the Task 3 CI run: five JVM tests and four connected emulator tests passed, including the previously failing Android SAF grant and recovery scenario.

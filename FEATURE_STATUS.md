@@ -68,3 +68,5 @@ GoldHEN service status now checks an unsolicited FTP greeting on a saved local I
 ## Task 14: independent GoldHEN address and port
 
 Direct IP/hostname and FTP port inputs replace the GoldHEN profile requirement. The FTP test remains disabled until both inputs pass validation, and NextGen profile fields are separate. Existing package IDs/data are unchanged; `com.ps4mobile.manager.goldheninputqa` is a temporary, separate QA package, not an update. Real console detection and production signing continuity are not established.
+
+**Task 14 verification:** CI passed the RTL Compose regression and FTP JVM suite, plus cold launch and isolation from the prior GoldHEN QA database on the emulator. Physical Redmi and PS4 behavior remains unverified for this build.

@@ -17,3 +17,8 @@
 - Library paging/search/sort, index-only removal and SAF reauthorization: implemented; new device-level flows and v1 migration not yet verified on hardware.
 - Manual device profiles and read-only HTTP system probe: implemented; no real console checked. Installation and firmware capability remain `NotChecked`.
 - Automatic discovery, transfer, downloading and installation remain disabled or planned.
+
+## Phase 2 / Task 2
+
+- Upgrade and persisted-grant tests are configured for emulator CI. Results must be read from the actual connected-test report; neither emulator evidence nor a successful debug build verifies a real-device upgrade or system picker workflow.
+- CI debug artifacts are not guaranteed to share the installed app's signing identity. Preserve the existing installation and data until signing continuity is verified.

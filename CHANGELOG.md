@@ -23,3 +23,9 @@
 
 - Added bounded PKG library pages, filename search, size sorting, index-only removal, read-access checks and explicit document reauthorization.
 - Added Room-backed manual device profiles and an explicit read-only NextGen system probe. No discovery, transfer or installation.
+
+## Phase 2 / Task 2
+
+- Added emulator CI with a same-signer Phase 1-to-current in-place upgrade fixture and a Room migration/integrity check.
+- Added test-APK-only Android grant, unavailable document, reauthorization and original-file preservation coverage.
+- Documented debug signing discontinuity and safe testing using disposable data. No transfer or installation features added.

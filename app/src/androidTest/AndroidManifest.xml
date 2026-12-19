@@ -1,0 +1,9 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <application>
+        <provider android:name="com.ps4mobile.manager.storage.GrantFixtureProvider"
+            android:authorities="com.ps4mobile.manager.test.grantfixture"
+            android:exported="true" android:grantUriPermissions="true"
+            android:readPermission="android.permission.MANAGE_DOCUMENTS"
+            android:writePermission="android.permission.MANAGE_DOCUMENTS" />
+    </application>
+</manifest>

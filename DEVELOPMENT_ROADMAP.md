@@ -9,3 +9,5 @@
 **Task 02 scope:** Complete the Phase 1 CI and device acceptance checks before beginning step 2. A downloadable debug artifact alone does not establish runtime acceptance.
 
 Phase 2 Task 1 covers the library and manual read-only probe only. Verify upgrade and SAF recovery on hardware before advancing to transfer work.
+
+Task 2 gates upgrade claims on actual connected instrumentation results and APK signing continuity. Keep existing user installs intact; exercise any incompatible debug artifacts only in disposable environments. Real-device picker and provider coverage remains a separate acceptance step before transfer work.

@@ -47,3 +47,11 @@ New JVM tests exercise endpoint validation, the exact bodyless system GET, redir
 [First Task 04 CI run](https://github.com/lya171280-cmd/ps4-mobile-manager/actions/runs/50469758031) on `9a91780b5b2f14be4ac43ba0b45d9af83a0bdf2b`: debug assembly, JVM tests, and lint passed. The downloaded reports show five JVM tests passed and lint reported zero errors and 14 warnings. The v2 schema in that report was reviewed: the existing `packages` table is unchanged and the `devices` table matches the migration. The generated v2 schema is checked in.
 
 Android instrumentation tests were added for duplicate keys, Room-only removal against a sentinel file, missing grants and transactional index replacement. They require an emulator or device and were not run here. The replacement transaction test does not simulate a real provider granting a new URI. Cross-build debug APK updates also require compatible signing keys; do not uninstall a populated v1 app as a migration test.
+
+## Phase 2 / Task 2: instrumentation and upgrade verification
+
+CI uses a disposable API 35 x86_64 Google APIs emulator. It builds the Phase 1 baseline and the current APK with a shared runner-local debug signer, seeds an exact v1-schema Room fixture, sets Arabic as the app locale, installs the new APK in place, and runs `connectedDebugAndroidTest`. The instrumentation fixture provider is shipped only in the test APK and exercises Android's real persisted URI grant API without manipulating personal files or using the system picker UI. Results are published in the workflow artifacts; this configuration is not a real-device test.
+
+### Signing safety
+
+Two previously downloaded CI artifacts have different SHA-256 signing-certificate fingerprints: Phase 1 `08c3024b41b54667a68552071bb1ba828aab10376752108f573a98aa397157f0`; Task 04 `87cf85bec3a2b03264aab22da6f7dc2f32cb995588f784e65c417dafe55108b5`. The CI debug signer is not a distribution identity. Do not uninstall the existing app or install a candidate over real data until its certificate and version code are confirmed compatible with the installed build. Test on an emulator or a spare device with disposable data. An approved signing setup for in-place upgrades must reuse the original signing identity without committing its key. Same-signer emulator evidence does not prove a user's installed APK can be upgraded.

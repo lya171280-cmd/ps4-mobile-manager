@@ -117,3 +117,17 @@ Physical Redmi results have not been collected for this QA build.
 - [QA APK artifact](https://github.com/lya171280-cmd/ps4-mobile-manager/actions/runs/50480486583/artifacts/17307136411) · [Evidence and test reports](https://github.com/lya171280-cmd/ps4-mobile-manager/actions/runs/50480486583/artifacts/17307400691).
 
 This does not establish an upgrade path for an existing APK and does not constitute physical Redmi or PS4 validation. Install only the QA artifact and only as a new package, with disposable fixtures.
+
+## Task 08: signing audit and update validation
+
+No GitHub production releases or signing workflow were identified. The checked-in Gradle configuration has no custom production signer; `debug` uses AGP's default runner-local certificate and `qa` inherits it. The actual installed Redmi certificate was not inspected. Public certificate SHA-256 evidence from previous APK artifacts:
+
+| Evidence | Package | Signer SHA-256 |
+|---|---|---|
+| Phase 1 debug (run 50468433626) | `com.ps4mobile.manager` | `08c3024b41b54667a68552071bb1ba828aab10376752108f573a98aa397157f0` |
+| Task 04 debug (run 50470097819) | `com.ps4mobile.manager` | `87cf85bec3a2b03264aab22da6f7dc2f32cb995588f784e65c417dafe55108b5` |
+| Task 05 debug (run 50473067882) | `com.ps4mobile.manager` | `87aa3a68bb23c721c7796cf1669d992cd685091ddc1d5a665f9a32def041874c` |
+| Task 06 debug (run 50475007032) | `com.ps4mobile.manager` | `0275bbf750be32bead5b07f788fda3a16360b124ce14c15b27932ab25750635e` |
+| Task 07 QA (run 50480486583) | `com.ps4mobile.manager.qa` | `0f834583c2db0c1cb9ca4c5fb8dd9d593bf814ec5b52a122478661974dc4343d` |
+
+The emulator workflow checks package, certificate and increasing version codes before installing. It imports a protected fixture and acquires a real persisted read grant in the Phase 1 app before applying the update, then checks that the migrated row, locale, grant, source bytes and app launch survive. The separately selected pre-upgrade instrumentation runs against v1; the remaining suite runs after upgrade. This is a fixture provider, not a physical system-picker test. The run reports establish which checks executed; no production signing or publication occurs. See [signing policy](SIGNING_POLICY.md) for the blocked production release gate and original-key recovery options.

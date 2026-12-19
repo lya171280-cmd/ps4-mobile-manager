@@ -43,3 +43,8 @@
 - Added APK identity, certificate and checksum evidence, and a Redmi checklist using only disposable test data. No transfer or installation functionality added.
 
 - Verified side-by-side emulator installation, QA cold launch, and database isolation; published the QA artifact after all Android CI gates passed.
+
+## Task 08 — signing continuity and update gate
+
+- Audited historical CI certificates and documented recovery, verification and release authorization. No production signing key or secrets were created or configured.
+- Added a package/signer/version gate and emulator checks for an actual imported fixture, its OS-persisted URI permission, and launch after upgrade. CI Debug artifacts are labeled test-only.

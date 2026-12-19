@@ -23,6 +23,7 @@ public final class GrantFixtureProvider extends ContentProvider {
     private static final String TARGET = "com.ps4mobile.manager";
     public static final Uri ORIGINAL = Uri.parse("content://" + AUTH + "/test.pkg");
     public static final Uri RECOVERED = Uri.parse("content://" + AUTH + "/recovered.pkg");
+    public static final Uri UPGRADE = Uri.parse("content://" + AUTH + "/upgrade.pkg");
     public static final byte[] BYTES = {48, 11, 92};
     private static final int READ = Intent.FLAG_GRANT_READ_URI_PERMISSION;
     private static final int PERSISTABLE = Intent.FLAG_GRANT_PERSISTABLE_URI_PERMISSION;
@@ -43,9 +44,10 @@ public final class GrantFixtureProvider extends ContentProvider {
             File unavailable = new File(source.getParentFile(), "unavailable.pkg");
             switch (method) {
                 case "grant":
+                case "grant-upgrade":
                     try (FileOutputStream out = new FileOutputStream(source)) { out.write(BYTES); }
                     catch (IOException e) { throw new IllegalStateException(e); }
-                    context.grantUriPermission(TARGET, ORIGINAL, READ | PERSISTABLE);
+                    context.grantUriPermission(TARGET, "grant-upgrade".equals(method) ? UPGRADE : ORIGINAL, READ | PERSISTABLE);
                     break;
                 case "reauthorize":
                     if (!source.isFile()) throw new IllegalStateException("Source not restored");
@@ -70,7 +72,7 @@ public final class GrantFixtureProvider extends ContentProvider {
     }
 
     private void requireDocument(Uri uri) {
-        if (!ORIGINAL.equals(uri) && !RECOVERED.equals(uri)) throw new IllegalArgumentException("Not a fixture URI");
+        if (!ORIGINAL.equals(uri) && !RECOVERED.equals(uri) && !UPGRADE.equals(uri)) throw new IllegalArgumentException("Not a fixture URI");
     }
 
     @Override public Cursor query(Uri uri, String[] projection, String selection, String[] args, String order) {

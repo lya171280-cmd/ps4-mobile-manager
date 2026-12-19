@@ -1,6 +1,8 @@
 package com.ps4mobile.manager.library
 
 import androidx.room.Room
+import com.ps4mobile.manager.storage.Documents
+import com.ps4mobile.manager.storage.GrantFixtureProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import kotlinx.coroutines.Dispatchers
@@ -17,9 +19,14 @@ class UpgradeDeviceTest {
     @Test fun upgradedInstallationPreservesV1RowsAndMigratesSchema() = runBlocking {
         assumeTrue(InstrumentationRegistry.getArguments().getString("upgradeFixture") == "true")
         val context = InstrumentationRegistry.getInstrumentation().targetContext
+        val uri = GrantFixtureProvider.UPGRADE
+        assertTrue(context.contentResolver.persistedUriPermissions.any { it.uri == uri && it.isReadPermission })
+        assertTrue(Documents(context.contentResolver).readable(uri.toString()))
+        assertArrayEquals(GrantFixtureProvider.BYTES,
+            requireNotNull(context.contentResolver.openInputStream(uri)).use { it.readBytes() })
         Room.databaseBuilder(context, LibraryDatabase::class.java, "library.db")
             .addMigrations(LibraryDatabase.MIGRATION_1_2).build().withOpenRoom { db ->
-                assertEquals(listOf(PackageEntry("content://example.invalid/upgrade", "upgrade-fixture.pkg", 128)),
+                assertEquals(listOf(PackageEntry(GrantFixtureProvider.UPGRADE.toString(), "test.pkg", GrantFixtureProvider.BYTES.size.toLong())),
                     db.packages().observe("", false, 51, 0).first())
                 assertTrue(db.devices().observe().first().isEmpty()) // v1 had no device profiles.
                 withContext(Dispatchers.IO) {
@@ -32,7 +39,7 @@ class UpgradeDeviceTest {
         Room.databaseBuilder(context, LibraryDatabase::class.java, "library.db")
             .addMigrations(LibraryDatabase.MIGRATION_1_2).build().withOpenRoom { reopened ->
                 assertEquals("Fixture", reopened.devices().observe().first().single().name)
-                assertEquals("upgrade-fixture.pkg", reopened.packages().observe("", false, 51, 0).first().single().name)
+                assertEquals("test.pkg", reopened.packages().observe("", false, 51, 0).first().single().name)
             }
     }
 }

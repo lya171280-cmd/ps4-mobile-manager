@@ -5,7 +5,7 @@ permissions:
 jobs:
   debug:
     runs-on: ubuntu-24.04
-    timeout-minutes: 35
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v6
         with:
@@ -42,12 +42,18 @@ jobs:
           git worktree add --detach "$RUNNER_TEMP/ps4-phase1" 51bef47a06ccf570cb948b8bc54480e55b07d2d5
           cd "$RUNNER_TEMP/ps4-phase1"
           ./gradlew --no-daemon :app:assembleDebug --stacktrace
-      - name: Enable KVM for the emulator
+      - name: Select emulator acceleration
+        id: emulator
         run: |
-          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm.rules
-          sudo udevadm control --reload-rules
-          sudo udevadm trigger --name-match=kvm
-          test -r /dev/kvm && test -w /dev/kvm
+          if test -c /dev/kvm; then
+            sudo chmod a+rw /dev/kvm
+            echo 'accel=on' >> "$GITHUB_OUTPUT"
+          else
+            echo 'No /dev/kvm; attempting software emulation.'
+            echo 'accel=off' >> "$GITHUB_OUTPUT"
+          fi
+      - name: Compile instrumentation APK
+        run: ./gradlew --no-daemon :app:assembleDebugAndroidTest --stacktrace
       - name: Run upgrade and Android instrumentation checks
         uses: reactivecircus/android-emulator-runner@v2
         with:
@@ -55,6 +61,8 @@ jobs:
           target: google_apis
           arch: x86_64
           disable-animations: true
+          emulator-boot-timeout: 900
+          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -accel ${{ steps.emulator.outputs.accel }}
           script: bash ci/check-upgrade.sh
       - name: Upload available verification reports
         if: ${{ always() }}

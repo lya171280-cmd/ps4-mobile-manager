@@ -106,3 +106,14 @@ Physical Redmi results have not been collected for this QA build.
 [Initial Task 07 workflow](https://github.com/lya171280-cmd/ps4-mobile-manager/actions/runs/50479442947) passed debug assembly, JVM tests, lint and QA assembly. APK verification initially rejected the SDK tool's `allowBackup=false` text representation because the assertion expected a numeric format; the packaged manifest actually had backup disabled. The parser now accepts the exact textual or typed false value. No emulator test or QA upload ran in that attempt.
 
 [Second QA workflow](https://github.com/lya171280-cmd/ps4-mobile-manager/actions/runs/50479826513) verified the packaged QA identity, fingerprint and checksum and passed all five JVM and four connected tests. Coexistence was then blocked by AGP removing its target package during test cleanup on the disposable emulator (`run-as: unknown package`). The coexistence check now runs before connected-test cleanup. No QA artifact was released from the second workflow.
+
+### Verified QA release candidate
+
+[Green workflow 50480486583](https://github.com/lya171280-cmd/ps4-mobile-manager/actions/runs/50480486583) tested code `a98a1c2d320c7d2c11c73d2076420c3706530bbf`. `assembleDebug`, `assembleQa`, `testDebugUnitTest` (5 passed), `lintDebug` (0 errors, 16 warnings), `assembleDebugAndroidTest` and `connectedDebugAndroidTest` (4 passed, 0 failed, 0 skipped) succeeded. The connected tests target the existing debug package; the QA artifact itself was separately installed and cold-launched alongside it on the API 35 emulator. Both packages remained installed, with different UIDs (10209 and 10211); QA created a new database, could not read the existing database, and did not change its SHA-256.
+
+- Package: `com.ps4mobile.manager.qa`; label: **PS4 MOBILE MANAGER QA**.
+- Signing certificate SHA-256: `0f834583c2db0c1cb9ca4c5fb8dd9d593bf814ec5b52a122478661974dc4343d`.
+- APK SHA-256: `0e331de0087c0b3feae5ff6c3307f2dd614b92ec66fb7c869fb635ee3fe0d850`, independently checked after download.
+- [QA APK artifact](https://github.com/lya171280-cmd/ps4-mobile-manager/actions/runs/50480486583/artifacts/17307136411) · [Evidence and test reports](https://github.com/lya171280-cmd/ps4-mobile-manager/actions/runs/50480486583/artifacts/17307400691).
+
+This does not establish an upgrade path for an existing APK and does not constitute physical Redmi or PS4 validation. Install only the QA artifact and only as a new package, with disposable fixtures.

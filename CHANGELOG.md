@@ -41,3 +41,5 @@
 
 - Added a separate **PS4 MOBILE MANAGER QA** package and side-by-side emulator verification gate. Existing app identity and Room schema are unchanged.
 - Added APK identity, certificate and checksum evidence, and a Redmi checklist using only disposable test data. No transfer or installation functionality added.
+
+- Verified side-by-side emulator installation, QA cold launch, and database isolation; published the QA artifact after all Android CI gates passed.

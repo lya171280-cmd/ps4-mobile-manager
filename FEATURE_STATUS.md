@@ -32,3 +32,5 @@ Task 3 replaces the failing standalone SAF fixture implementation without changi
 ## Task 07: isolated QA package
 
 `com.ps4mobile.manager.qa` is a parallel-install debug build with its own sandbox and the same Room schema. Existing `com.ps4mobile.manager` is unchanged as an application ID. Physical Redmi validation is pending; use the test-only checklist in `TESTING_REPORT.md`. Do not use this APK to update an existing installation.
+
+**Task 07 verification:** The QA APK was installed and cold-launched alongside the existing package on the API 35 emulator, under a separate UID with no read access to the existing database. Its database was initialized separately and the existing database hash was unchanged. All debug regression gates passed. Real Redmi checklist results remain pending.

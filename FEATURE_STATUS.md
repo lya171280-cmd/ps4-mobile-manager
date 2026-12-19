@@ -74,3 +74,5 @@ Direct IP/hostname and FTP port inputs replace the GoldHEN profile requirement. 
 ## Task 15: native FTP transfer
 
 Transfer Center implements explicit SAF-to-FTP streaming, passive data connections, binary mode, server-advertised unique creation only, data-sync foreground progress/cancellation and local history. Transfers stay blocked unless the server advertises `STOU` and the selected directory reports create access; no real GoldHEN write has been verified. Pause, automatic retry, resume and remote hash verification are disabled. New APK is temporary `com.ps4mobile.manager.ftptransferqa`; existing package identities and signing blocker are unchanged. PKG installation is not implemented.
+
+**Task 15 verification:** The FTP loopback tests and existing Android regression suite passed; the isolated transfer APK cold-launched and passed database isolation checks on API 35. Real Console unique creation/write access, multi-GB transfers and physical foreground-service behavior remain unverified. The 220 greeting is not write access evidence.

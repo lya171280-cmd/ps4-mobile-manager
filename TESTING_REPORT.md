@@ -176,3 +176,5 @@ The default client permits local/private addresses only, with no proxy or redire
 5. Report the outcome. No PKG, install, download, upload, delete, launch, or write request should be sent. If firmware/GoldHEN remain `NotChecked`, that is expected. Emulator/JVM tests do not substitute for this physical report.
 
 [Initial Task 11 run](https://github.com/lya171280-cmd/ps4-mobile-manager/actions/runs/50484229700) stopped at compile because the pinned OkHttp `Dns` type is not a SAM constructor. The follow-up uses an explicit interface implementation; no checks from that initial run are reported as passed.
+
+[Second Task 11 run](https://github.com/lya171280-cmd/ps4-mobile-manager/actions/runs/50484511854) assembled debug successfully, then passed 8/10 JVM tests; refusal classification and cancel/retry failed. The follow-up checks nested socket causes, disables connection reuse for manual attempts and uses an explicit IPv4/delayed-response cancellation fixture. The failed run did not publish a QA APK.

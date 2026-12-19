@@ -6,6 +6,7 @@ import kotlinx.coroutines.cancelAndJoin
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.net.NoRouteToHostException
+import java.net.InetAddress
 import okhttp3.OkHttpClient
 import okhttp3.mockwebserver.MockResponse
 import okhttp3.mockwebserver.MockWebServer
@@ -72,6 +73,7 @@ class ReadOnlyProbeTest {
 
     @Test fun closedLoopbackPortHasNoHttpResponse() = runBlocking {
         val server = MockWebServer()
+        server.start(InetAddress.getByName("127.0.0.1"), 0)
         val port = server.port
         server.shutdown()
         val result = ReadOnlyProbe().check(ConsoleEndpoint("127.0.0.1", port))
@@ -93,9 +95,10 @@ class ReadOnlyProbeTest {
 
     @Test fun cancellingInFlightRequestCancelsSocketAndAllowsManualRetry() = runBlocking {
         MockWebServer().use { server ->
-            server.enqueue(MockResponse().setSocketPolicy(SocketPolicy.NO_RESPONSE))
+            server.start(InetAddress.getByName("127.0.0.1"), 0)
+            server.enqueue(MockResponse().setHeadersDelay(2, TimeUnit.SECONDS).setBody("{}"))
             val probe = ReadOnlyProbe()
-            val endpoint = ConsoleEndpoint(server.hostName, server.port)
+            val endpoint = ConsoleEndpoint("127.0.0.1", server.port)
             val job = launch { probe.check(endpoint); fail("Cancelled call must not publish a result") }
             val request = withContext(Dispatchers.IO) { server.takeRequest(2, TimeUnit.SECONDS) }
             assertNotNull(request)

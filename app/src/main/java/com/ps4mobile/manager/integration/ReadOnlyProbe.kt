@@ -3,6 +3,7 @@ package com.ps4mobile.manager.integration
 import kotlinx.coroutines.suspendCancellableCoroutine
 import okhttp3.Call
 import okhttp3.Callback
+import okhttp3.ConnectionPool
 import okhttp3.Dns
 import okhttp3.HttpUrl
 import okhttp3.OkHttpClient
@@ -60,14 +61,14 @@ private val lanDns = object : Dns {
 internal class ReadOnlyProbe(private val client: OkHttpClient = foundationHttpClient.newBuilder()
     .dns(lanDns).connectTimeout(3, TimeUnit.SECONDS).readTimeout(4, TimeUnit.SECONDS)
     .callTimeout(7, TimeUnit.SECONDS).retryOnConnectionFailure(false)
-    .proxy(java.net.Proxy.NO_PROXY).build()) : Ps4ConnectionAdapter {
+    .proxy(java.net.Proxy.NO_PROXY).connectionPool(ConnectionPool(0, 1, TimeUnit.SECONDS)).build()) : Ps4ConnectionAdapter {
     override suspend fun check(endpoint: ConsoleEndpoint): ProbeResult {
         val url = try { systemUrl(endpoint.host, endpoint.port) }
         catch (_: IllegalArgumentException) { return ProbeResult(ProbeState.INVALID_ENDPOINT) }
         // Enqueue off the UI thread; cancelling the screen job interrupts the in-flight HTTP call.
         return suspendCancellableCoroutine { operation ->
             val started = System.nanoTime()
-            val call = client.newCall(Request.Builder().url(url).get().build())
+            val call = client.newCall(Request.Builder().url(url).header("Connection", "close").get().build())
             operation.invokeOnCancellation { call.cancel() }
             call.enqueue(object : Callback {
                 override fun onFailure(call: Call, e: IOException) {
@@ -99,12 +100,15 @@ internal class ReadOnlyProbe(private val client: OkHttpClient = foundationHttpCl
         return ProbeResult(ProbeState.SERVICE_REPORTED, version = version)
     }
 
-    private fun classify(e: IOException): ProbeState = when (e) {
-        is InterruptedIOException -> ProbeState.TIMEOUT
-        is UnknownHostException -> ProbeState.ADDRESS_UNAVAILABLE
-        is NoRouteToHostException -> ProbeState.UNREACHABLE
-        is ConnectException -> if (e.message?.contains("refused", ignoreCase = true) == true)
-            ProbeState.CONNECTION_REFUSED else ProbeState.UNREACHABLE
-        else -> ProbeState.UNREACHABLE
+    private fun classify(e: IOException): ProbeState {
+        // OkHttp can wrap socket exceptions in another IOException/ConnectException.
+        val causes = generateSequence<Throwable>(e) { it.cause }.take(8).toList()
+        return when {
+            causes.any { it is InterruptedIOException } -> ProbeState.TIMEOUT
+            causes.any { it is UnknownHostException } -> ProbeState.ADDRESS_UNAVAILABLE
+            causes.any { it is NoRouteToHostException } -> ProbeState.UNREACHABLE
+            causes.any { it is ConnectException && it.message?.contains("refused", ignoreCase = true) == true } -> ProbeState.CONNECTION_REFUSED
+            else -> ProbeState.UNREACHABLE
+        }
     }
 }

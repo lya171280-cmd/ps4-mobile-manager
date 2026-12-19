@@ -11,3 +11,9 @@
 3. Pick a readable `.pkg`, restart the app, and verify the entry persists. Pick it twice and verify no duplicate. Try a different suffix and a provider that rejects persisted grants; expect an error without altering any original file.
 4. Verify narrow and expanded window layouts, process recreation, and accessibility font scaling. Validate OTG/providers separately.
 5. Verify unavailable console features do not start network traffic or report fake progress.
+
+## Task 02: CI investigation
+
+[Original failed run](https://github.com/lya171280-cmd/ps4-mobile-manager/actions/runs/50467637406): the setup action executed `sdkmanager tools`, which logged `Warning: Failed to find package 'tools'` and exited 1 before Gradle ran. The license step completed; it was not the cause. The replacement workflow explicitly installs API 36 and Build Tools 35.0.0, and does not request the obsolete `tools` package.
+
+The JVM regression test covers the NextGen adapter's `NotChecked` result only. It does not verify Android startup, navigation, locale behavior, persisted SAF grants, Room persistence, or original-file integrity. Those require a device or emulator; this workspace has no emulator or `/dev/kvm` available.

@@ -5,3 +5,5 @@
 3. Add durable Room transfer records. For user-started network transfers use user-initiated data transfer jobs on API 34+ where appropriate, and a policy-compliant foreground data-sync path on older devices; use WorkManager for deferred reconciliation, not as an unlimited foreground transfer. Add real bytes, resumability, cancel and process-death recovery before enabling controls.
 4. Add HTTPS URL downloads and a short-lived opt-in local HTTP server that serves only selected documents, binds to an intended interface and is reviewed for unauthenticated LAN exposure. Test HTTP range behavior and Android local-network restrictions before enabling console workflows.
 5. Validate actual compatibility on owner-authorized PS4 hardware; only then enable supported install actions. Add Keystore-backed credentials, redacted diagnostics, opt-in metadata backups and performance benchmarks before release.
+
+**Task 02 scope:** Complete the Phase 1 CI and device acceptance checks before beginning step 2. A downloadable debug artifact alone does not establish runtime acceptance.

@@ -9,4 +9,4 @@
 | NextGen | Research and interface only; no live compatibility or install test |
 | URL downloading, background jobs, local HTTP, console discovery | Planned; no working controls exposed |
 | Credential store, backup/recovery and performance | Deferred; no credentials collected |
-| GitHub | Local commit prepared; remote publication pending |
+| GitHub | Phase 1 foundation published; see Actions for stabilization build status |

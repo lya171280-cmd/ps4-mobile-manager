@@ -11,3 +11,5 @@
 Phase 2 Task 1 covers the library and manual read-only probe only. Verify upgrade and SAF recovery on hardware before advancing to transfer work.
 
 Task 2 gates upgrade claims on actual connected instrumentation results and APK signing continuity. Keep existing user installs intact; exercise any incompatible debug artifacts only in disposable environments. Real-device picker and provider coverage remains a separate acceptance step before transfer work.
+
+Task 3 retains the connected migration and index regression checks and targets the provider-backed SAF gate. Keep real-device picker behavior and signing-compatible real-device upgrades separate from emulator evidence. Transfer and installation remain out of scope.

@@ -7,6 +7,9 @@
             <path-permission android:path="/test.pkg"
                 android:readPermission="android.permission.MANAGE_DOCUMENTS"
                 android:writePermission="android.permission.MANAGE_DOCUMENTS" />
+            <path-permission android:path="/recovered.pkg"
+                android:readPermission="android.permission.MANAGE_DOCUMENTS"
+                android:writePermission="android.permission.MANAGE_DOCUMENTS" />
         </provider>
     </application>
 </manifest>

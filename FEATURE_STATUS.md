@@ -24,3 +24,5 @@
 - CI debug artifacts are not guaranteed to share the installed app's signing identity. Preserve the existing installation and data until signing continuity is verified.
 
 Verified on the API 35 emulator: same-signer v1→v2 in-place upgrade, seeded PKG row and Arabic locale preservation, SQLite integrity, v2 profile persistence after reopening, and index-only removal against a fixture file. The connected suite is not green: the provider-backed grant case fails at fixture discovery, leaving SAF reauthorization unverified.
+
+Task 3 replaces the failing standalone SAF fixture implementation without changing production document permissions. The connected run, not mock results, is the authority for whether recovery is verified. System picker and real-device upgrade testing remain separate.

@@ -22,7 +22,8 @@ class GrantRecoveryTest {
 
     @Test fun persistedGrantLossMissingDocumentAndRecoveryKeepIndexAndSourceSafe() = runBlocking {
         val context = instrumentation.targetContext
-        val uri = GrantFixtureProvider.uri
+        val uri = GrantFixtureProvider.ORIGINAL
+        val recoveredUri = GrantFixtureProvider.RECOVERED
         val docs = Documents(context.contentResolver)
         provider("grant")
         try {
@@ -40,12 +41,17 @@ class GrantRecoveryTest {
                 provider("revoke")
                 assertFalse(docs.readable(indexed.uri))
                 assertTrue(dao.contains(indexed.uri))
-                provider("grant")
-                dao.replace(indexed.uri, docs.import(uri))
-                assertTrue(docs.readable(indexed.uri))
-                assertEquals(1, dao.remove(indexed.uri))
-                val original = requireNotNull(context.contentResolver.openInputStream(uri)).use { it.readBytes() }
-                assertArrayEquals(GrantFixtureProvider.bytes, original)
+                assertFalse(context.contentResolver.persistedUriPermissions.any { it.uri == uri })
+                assertThrows(SecurityException::class.java) { context.contentResolver.openInputStream(uri)?.close() }
+                provider("reauthorize")
+                val recovered = docs.import(recoveredUri)
+                dao.replace(indexed.uri, recovered)
+                assertFalse(dao.contains(indexed.uri))
+                assertTrue(dao.contains(recovered.uri))
+                assertTrue(docs.readable(recovered.uri))
+                assertEquals(1, dao.remove(recovered.uri))
+                val original = requireNotNull(context.contentResolver.openInputStream(recoveredUri)).use { it.readBytes() }
+                assertArrayEquals(GrantFixtureProvider.BYTES, original)
             }
         } finally { provider("revoke") }
     }

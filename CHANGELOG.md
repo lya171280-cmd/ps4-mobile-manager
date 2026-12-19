@@ -29,3 +29,8 @@
 - Added emulator CI with a same-signer Phase 1-to-current in-place upgrade fixture and a Room migration/integrity check.
 - Added test-APK-only Android grant, unavailable document, reauthorization and original-file preservation coverage.
 - Documented debug signing discontinuity and safe testing using disposable data. No transfer or installation features added.
+
+## Phase 2 / Task 3
+
+- Captured compiled manifests, package/provider registration and emulator diagnostics for the Android SAF test.
+- Removed the test provider's dependency on Kotlin runtime classes in its standalone process. The recovery test checks Android-enforced revocation, a newly persisted URI, transactional index replacement and unchanged original bytes.

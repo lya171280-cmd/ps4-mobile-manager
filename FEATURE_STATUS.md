@@ -2,12 +2,12 @@
 
 | Feature | Status |
 |---|---|
-| Six Compose destinations; English and Arabic resources | Implemented in source; launch and RTL not verified |
-| Persistent language selection | Implemented in source with AppCompat; runtime unverified |
-| Room PKG index and SAF picker | Implemented in source; provider and reboot tests pending |
+| Six Compose destinations; English and Arabic resources | Debug launch, Dashboard display and navigation through all six destinations passed in user-observed Redmi Note 13 Pro 4G testing; visual RTL/LTR not independently verified |
+| Persistent language selection | User selected Arabic and verified that it remained selected after restarting the app; English switching was not reported |
+| Room PKG index and SAF picker | User verified the imported entry was visible after leaving and returning to the library and after fully closing and reopening the app; original PKG remained in place. Reboot and URI grant readability checks remain pending |
 | USB/OTG, PC, NAS | No dedicated adapters; SAF visibility depends on installed provider; untested |
-| NextGen | Research and interface only; no live compatibility or install test |
+| NextGen | Research and interface only; PS4 connectivity, transfer, installation and console compatibility untested |
 | URL downloading, background jobs, local HTTP, console discovery | Planned; no working controls exposed |
 | Credential store, backup/recovery and performance | Deferred; no credentials collected |
 | GitHub | Phase 1 foundation published; see Actions for stabilization build status |
-| Debug build, JVM test, lint | Verified in GitHub Actions; Android runtime acceptance remains pending |
+| Debug build, JVM test, lint | Verified in GitHub Actions; user-observed device acceptance is documented separately in TESTING_REPORT.md |

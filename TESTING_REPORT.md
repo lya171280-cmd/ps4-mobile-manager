@@ -1,14 +1,14 @@
 # Testing report
 
-- Gradle wrapper downloaded and started Gradle 8.11.1. The initial attempt did not produce an APK; see the successful CI evidence below. No launch was verified.
+- Gradle wrapper downloaded and started Gradle 8.11.1. The initial attempt did not produce an APK; see the successful CI evidence below. No launch was verified during the initial workspace attempt.
 - This workspace has no configured Android SDK. No emulator or real PS4 testing was performed.
 - Upstream repository README, API headings, release metadata and license metadata were checked. No PS4 endpoint was contacted.
 
-## Acceptance checks to run
+## Remaining device checks
 
-1. Launch the debug build; visit all six screens and verify back navigation.
-2. Set Arabic, verify native RTL layout and quit/relaunch; switch back to English and then system language.
-3. Pick a readable `.pkg`, restart the app, and verify the entry persists. Pick it twice and verify no duplicate. Try a different suffix and a provider that rejects persisted grants; expect an error without altering any original file.
+1. Verify system Back behavior separately.
+2. Verify visual RTL/LTR behavior separately and switch back to English and then system language.
+3. Check duplicate selection, invalid suffixes, provider rejection, and whether the persisted URI grant still permits reading after a device reboot. A visible library entry alone does not establish continued file access.
 4. Verify narrow and expanded window layouts, process recreation, and accessibility font scaling. Validate OTG/providers separately.
 5. Verify unavailable console features do not start network traffic or report fake progress.
 
@@ -23,3 +23,19 @@ The JVM regression test covers the NextGen adapter's `NotChecked` result only. I
 ## Verified build evidence
 
 [Successful run 50468433626](https://github.com/lya171280-cmd/ps4-mobile-manager/actions/runs/50468433626), code commit `51bef47a06ccf570cb948b8bc54480e55b07d2d5`: `assembleDebug`, `testDebugUnitTest`, and `lintDebug` all succeeded. The downloaded XML report records one JVM test, zero skipped, zero failures and zero errors. The downloaded [APK artifact](https://github.com/lya171280-cmd/ps4-mobile-manager/actions/runs/50468433626/artifacts/17301639555) contains `app-debug.apk` (11,625,032 bytes, SHA-256 `fb33446b8de90ce2e6f322aad0aa688c1cd9c186375c4fb56c8b43171df2f023`). [Verification reports](https://github.com/lya171280-cmd/ps4-mobile-manager/actions/runs/50468433626/artifacts/17302231356) contain the full lint and test output. No runtime/device acceptance is implied.
+
+
+## Task 03: user-observed real-device acceptance
+
+Device: **Redmi Note 13 Pro 4G**. The user manually tested an installed Debug APK and reported the observations below. This is user-provided device evidence, separate from CI; the Android version and exact APK build identifier were not reported.
+
+1. The installed Debug APK launched successfully on the phone.
+2. Dashboard opened and displayed correctly.
+3. PKG Library opened and displayed an imported PKG file.
+4. The imported entry remained visible after navigating away and returning.
+5. The entry remained visible after fully closing and reopening the app.
+6. Navigation between all six main sections worked.
+7. Arabic could be selected and remained selected after restarting the app.
+8. The original PKG remained in its original location after being added to the library.
+
+This confirms the observed behavior on that device only. PS4 connectivity, PKG transfer, installation, and real-console compatibility were not tested. No Phase 2 work was performed.

@@ -12,3 +12,9 @@
 - Replaced the deprecated SDK setup with v4 and explicit API 36/build-tools 35.0.0 packages.
 - Added separate build, JVM test and lint gates, failure diagnostics, and downloadable APK/report artifacts.
 - Pinned the wrapper distribution checksum and added a JVM regression test for the unverified console capability state.
+
+## Phase 1 real-device verification milestone
+
+- Recorded user-observed Debug APK launch, Dashboard display, and six-section navigation on Redmi Note 13 Pro 4G.
+- Recorded PKG library entry persistence across navigation and app relaunch, preservation of the original PKG location, and Arabic selection persistence across restart.
+- Documentation only. PS4 connectivity, transfer, installation, and console compatibility were not tested; Phase 2 was not started.

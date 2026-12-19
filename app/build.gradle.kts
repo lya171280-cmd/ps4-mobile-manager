@@ -8,7 +8,7 @@ android {
     namespace = "com.ps4mobile.manager"
     compileSdk = 36
     buildToolsVersion = "35.0.0"
-    defaultConfig { applicationId = "com.ps4mobile.manager"; minSdk = 26; targetSdk = 36; versionCode = 5; versionName = "0.3.1"; testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner" }
+    defaultConfig { applicationId = "com.ps4mobile.manager"; minSdk = 26; targetSdk = 36; versionCode = 6; versionName = "0.3.2"; testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner" }
     buildTypes {
         create("qa") {
             initWith(getByName("debug"))
@@ -28,6 +28,12 @@ android {
             versionNameSuffix = "-goldhenqa"
             matchingFallbacks += listOf("debug")
         }
+        create("goldhenInputQa") {
+            initWith(getByName("debug"))
+            applicationIdSuffix = ".goldheninputqa"
+            versionNameSuffix = "-goldheninputqa"
+            matchingFallbacks += listOf("debug")
+        }
     }
     buildFeatures { compose = true }
     compileOptions { sourceCompatibility = JavaVersion.VERSION_17; targetCompatibility = JavaVersion.VERSION_17 }
@@ -38,6 +44,9 @@ dependencies {
     testImplementation("junit:junit:4.13.2")
     androidTestImplementation("androidx.test.ext:junit:1.2.1")
     androidTestImplementation("androidx.test:runner:1.6.2")
+    androidTestImplementation(platform("androidx.compose:compose-bom:2025.05.01"))
+    androidTestImplementation("androidx.compose.ui:ui-test-junit4")
+    debugImplementation("androidx.compose.ui:ui-test-manifest")
     testImplementation("com.squareup.okhttp3:mockwebserver:4.12.0")
     testImplementation("org.json:json:20250517")
     implementation(platform("androidx.compose:compose-bom:2025.05.01"))

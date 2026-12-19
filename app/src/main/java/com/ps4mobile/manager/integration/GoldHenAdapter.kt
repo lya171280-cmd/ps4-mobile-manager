@@ -16,7 +16,34 @@ import kotlin.coroutines.EmptyCoroutineContext
 import kotlin.coroutines.resume
 
 internal const val GOLDHEN_FTP_PORT = 2121
-internal enum class FtpState { DETECTED, INVALID_ADDRESS, REFUSED, UNREACHABLE, TIMEOUT, UNAVAILABLE, MALFORMED_GREETING }
+internal data class GoldHenEndpoint(val host: String, val port: Int)
+
+internal fun goldHenHost(raw: String): String? = try {
+    val canonical = validatedHost(raw)
+    if (':' in canonical || canonical.all { it.isDigit() || it == '.' }) {
+        // This branch can only contain a syntactically validated numeric literal.
+        val ip = InetAddress.getByName(canonical)
+        canonical.takeIf { localAddress(ip) }
+    } else canonical
+} catch (_: IllegalArgumentException) { null }
+catch (_: IOException) { null }
+
+internal fun goldHenPort(raw: String): Int? {
+    if (raw.length !in 1..5) return null
+    var value = 0
+    for (digit in raw) value = value * 10 + (digit.digitToIntOrNull() ?: return null)
+    return value.takeIf { it in 1..65535 && it !in setOf(9090, 12800, 3232) }
+}
+
+internal fun goldHenEndpoint(host: String, port: String): GoldHenEndpoint? {
+    val canonical = goldHenHost(host) ?: return null
+    return GoldHenEndpoint(canonical, goldHenPort(port) ?: return null)
+}
+
+private fun localAddress(ip: InetAddress): Boolean = ip.isSiteLocalAddress || ip.isLinkLocalAddress ||
+    ip.isLoopbackAddress || (ip.address.size == 16 && (ip.address[0].toInt() and 0xfe) == 0xfc)
+
+internal enum class FtpState { DETECTED, INVALID_ADDRESS, ADDRESS_UNAVAILABLE, REFUSED, UNREACHABLE, TIMEOUT, UNAVAILABLE, MALFORMED_GREETING }
 internal data class FtpStatus(
     val state: FtpState,
     val tcpReached: Boolean = false,
@@ -28,9 +55,12 @@ internal data class FtpStatus(
 )
 
 /** Native FTP control-channel greeting only. No output stream or authentication. */
-internal class GoldHenAdapter(private val socketFactory: () -> Socket = { Socket(Proxy.NO_PROXY) }) {
+internal class GoldHenAdapter(
+    private val resolve: (String) -> List<InetAddress> = { InetAddress.getAllByName(it).toList() },
+    private val socketFactory: () -> Socket = { Socket(Proxy.NO_PROXY) }
+) {
     suspend fun check(host: String, port: Int = GOLDHEN_FTP_PORT): FtpStatus {
-        val ip = localIp(host, port) ?: return FtpStatus(FtpState.INVALID_ADDRESS)
+        val endpoint = goldHenEndpoint(host, port.toString()) ?: return FtpStatus(FtpState.INVALID_ADDRESS)
         val connected = java.util.concurrent.atomic.AtomicBoolean(false)
         return withTimeoutOrNull(6_000) {
             suspendCancellableCoroutine { operation ->
@@ -42,7 +72,10 @@ internal class GoldHenAdapter(private val socketFactory: () -> Socket = { Socket
                     val started = System.nanoTime()
                     val result = try {
                         socket.use {
-                            it.connect(InetSocketAddress(ip, port), 2_500)
+                            val ip = resolve(endpoint.host).firstOrNull(::localAddress)
+                                ?: throw java.net.UnknownHostException("No local address")
+                            if (!operation.isActive) return@Runnable
+                            it.connect(InetSocketAddress(ip, endpoint.port), 2_500)
                             connected.set(true)
                             it.soTimeout = 3_000
                             val code = readGreeting(it.getInputStream())
@@ -52,6 +85,8 @@ internal class GoldHenAdapter(private val socketFactory: () -> Socket = { Socket
                                 else -> FtpState.UNAVAILABLE
                             }, true, TimeUnit.NANOSECONDS.toMillis(System.nanoTime() - started), code)
                         }
+                    } catch (_: java.net.UnknownHostException) {
+                        FtpStatus(FtpState.ADDRESS_UNAVAILABLE)
                     } catch (_: SocketTimeoutException) {
                         FtpStatus(FtpState.TIMEOUT, connected.get())
                     } catch (e: ConnectException) {
@@ -65,18 +100,6 @@ internal class GoldHenAdapter(private val socketFactory: () -> Socket = { Socket
                 })
             }
         } ?: FtpStatus(FtpState.TIMEOUT, connected.get())
-    }
-
-    private fun localIp(host: String, port: Int): InetAddress? {
-        if (port in setOf(9090, 12800, 3232)) return null
-        if (':' !in host && !host.all { it.isDigit() || it == '.' }) return null
-        return try {
-            val literal = systemUrl(host, port).host
-            val address = InetAddress.getByName(literal) // Validated IPv4/IPv6 literal; no DNS lookup.
-            address.takeIf { it.isSiteLocalAddress || it.isLinkLocalAddress || it.isLoopbackAddress ||
-                (it.address.size == 16 && (it.address[0].toInt() and 0xfe) == 0xfc) }
-        } catch (_: IllegalArgumentException) { null }
-        catch (_: IOException) { null }
     }
 
     private fun readGreeting(input: InputStream): Int? {

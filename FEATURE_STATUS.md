@@ -64,3 +64,7 @@ Manual NextGen system probing now includes timed HTTP evidence, clearer connecti
 GoldHEN service status now checks an unsolicited FTP greeting on a saved local IP, default port 2121, without NextGen or FTP login. It sends no FTP commands. Optional NextGen remains separate; existing profiles and production/QA IDs are unchanged. Firmware, GoldHEN version and remote package installation remain `NotChecked`. `com.ps4mobile.manager.goldhenqa` is test-only. Actual automation results are recorded in `TESTING_REPORT.md`; no real PS4 confirmation has been reported.
 
 **Task 13 automation:** All build, JVM, lint and emulator gates passed, including seven native FTP fixture tests and side-by-side GoldHEN QA sandbox verification. These are not physical Redmi or PS4 results. Production signing remains blocked and remote installation is unverified and unimplemented.
+
+## Task 14: independent GoldHEN address and port
+
+Direct IP/hostname and FTP port inputs replace the GoldHEN profile requirement. The FTP test remains disabled until both inputs pass validation, and NextGen profile fields are separate. Existing package IDs/data are unchanged; `com.ps4mobile.manager.goldheninputqa` is a temporary, separate QA package, not an update. Real console detection and production signing continuity are not established.

@@ -20,9 +20,8 @@ import java.net.UnknownHostException
 import java.util.concurrent.TimeUnit
 import kotlin.coroutines.resume
 
-internal fun systemUrl(host: String, port: Int): HttpUrl {
+internal fun validatedHost(host: String): String {
     require(host == host.trim() && host.matches(Regex("[A-Za-z0-9.:-]{1,253}")))
-    require(port in 1..65535)
     if (':' !in host) {
         val parts = host.split('.')
         require(parts.all { it.matches(Regex("[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?")) })
@@ -30,8 +29,11 @@ internal fun systemUrl(host: String, port: Int): HttpUrl {
             require(parts.size == 4 && parts.all { (it.toIntOrNull() ?: -1) in 0..255 && (it == "0" || !it.startsWith('0')) })
         }
     }
-    return HttpUrl.Builder().scheme("http").host(host).port(port).addPathSegments("api/v2/system").build()
+    return HttpUrl.Builder().scheme("http").host(host).build().host
 }
+
+internal fun systemUrl(host: String, port: Int): HttpUrl = HttpUrl.Builder().scheme("http")
+    .host(validatedHost(host)).port(port).addPathSegments("api/v2/system").build()
 
 internal enum class ProbeState {
     INVALID_ENDPOINT, TIMEOUT, UNREACHABLE, ADDRESS_UNAVAILABLE, CONNECTION_REFUSED,

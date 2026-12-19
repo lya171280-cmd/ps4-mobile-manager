@@ -4,6 +4,7 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.ps4mobile.manager.integration.*
@@ -15,7 +16,7 @@ import kotlinx.coroutines.CancellationException
 import android.util.Log
 
 @Composable
-internal fun DeviceSection(devices: List<DeviceProfile>, probe: Ps4ConnectionAdapter, save: (DeviceProfile) -> Unit, remove: (DeviceProfile) -> Unit) {
+internal fun DeviceSection(devices: List<DeviceProfile>, probe: Ps4ConnectionAdapter, save: (DeviceProfile) -> Unit, remove: (DeviceProfile) -> Unit, goldHenProbe: (suspend (GoldHenEndpoint) -> FtpStatus)? = null) {
     var id by remember { mutableLongStateOf(0) }
     var name by remember { mutableStateOf("") }
     var host by remember { mutableStateOf("") }
@@ -43,12 +44,12 @@ internal fun DeviceSection(devices: List<DeviceProfile>, probe: Ps4ConnectionAda
         }
     }
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        GoldHenSection(devices)
+        GoldHenSection(goldHenProbe)
         HorizontalDivider()
         Text(stringResource(R.string.nextgen_optional), style = MaterialTheme.typography.titleMedium)
         OutlinedTextField(name, { name = it.take(80) }, label = { Text(stringResource(R.string.device_name)) }, singleLine = true)
-        OutlinedTextField(host, { host = it.take(253) }, label = { Text(stringResource(R.string.device_host)) }, singleLine = true)
-        OutlinedTextField(port, { port = it.take(5) }, label = { Text(stringResource(R.string.nextgen_port)) }, singleLine = true)
+        OutlinedTextField(host, { host = it.take(253) }, modifier = Modifier.testTag("nextgen_host"), label = { Text(stringResource(R.string.device_host)) }, singleLine = true)
+        OutlinedTextField(port, { port = it.take(5) }, modifier = Modifier.testTag("nextgen_port"), label = { Text(stringResource(R.string.nextgen_port)) }, singleLine = true)
         if (!valid) Text(stringResource(R.string.invalid_endpoint))
         Button(enabled = valid, onClick = {
             save(DeviceProfile(id, name.trim(), host.trim(), port.toInt())); id = 0; name = ""; host = ""; port = "12800"

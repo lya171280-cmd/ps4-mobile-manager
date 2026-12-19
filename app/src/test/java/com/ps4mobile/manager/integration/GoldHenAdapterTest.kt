@@ -72,7 +72,7 @@ class GoldHenAdapterTest {
 
     @Test fun invalidOrBlockedEndpointNeverOpensSocket() = runBlocking {
         val adapter = GoldHenAdapter { error("No socket may be created") }
-        for ((host, port) in listOf("10.0.0.999" to 2121, "console.local" to 2121, "8.8.8.8" to 2121,
+        for ((host, port) in listOf("10.0.0.999" to 2121, "http://console.local" to 2121, "8.8.8.8" to 2121,
             "127.0.0.1" to 9090, "127.0.0.1" to 12800, "127.0.0.1" to 3232)) {
             assertEquals(FtpState.INVALID_ADDRESS, adapter.check(host, port).state)
         }
@@ -127,4 +127,35 @@ class GoldHenAdapterTest {
             worker.join()
         }
     }
+
+    @Test fun validatesDirectHostAndPortWithoutAProfile() {
+        assertEquals(GoldHenEndpoint("192.168.0.20", 2121), goldHenEndpoint("192.168.0.20", "2121"))
+        assertEquals(GoldHenEndpoint("console.local", 2222), goldHenEndpoint("console.local", "٢٢٢٢"))
+        assertNull(goldHenEndpoint("", "2121"))
+        assertNull(goldHenEndpoint("192.168.0.999", "2121"))
+        assertNull(goldHenEndpoint("192.168.0.20:2121", "2121"))
+        for (port in listOf("", "0", "65536", "21a", "12800", "9090")) {
+            assertNull(goldHenEndpoint("192.168.0.20", port))
+        }
+    }
+
+    @Test fun hostnameUsesResolvedLocalIpAndExactChosenPort() = runBlocking {
+        listener().use { server ->
+            val worker = thread(isDaemon = true) {
+                server.accept().use { it.getOutputStream().write("220 Ready\r\n".toByteArray(Charsets.US_ASCII)) }
+            }
+            val adapter = GoldHenAdapter(resolve = { host ->
+                assertEquals("console.local", host)
+                listOf(InetAddress.getByName("8.8.8.8"), InetAddress.getByName("127.0.0.1"))
+            })
+            assertEquals(FtpState.DETECTED, adapter.check("console.local", server.localPort).state)
+            worker.join()
+        }
+    }
+
+    @Test fun publicOnlyHostnameResolutionDoesNotConnect() = runBlocking {
+        val adapter = GoldHenAdapter(resolve = { listOf(InetAddress.getByName("8.8.8.8")) })
+        assertEquals(FtpState.ADDRESS_UNAVAILABLE, adapter.check("console.local").state)
+    }
+
 }

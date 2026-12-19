@@ -11,3 +11,9 @@
 | Credential store, backup/recovery and performance | Deferred; no credentials collected |
 | GitHub | Phase 1 foundation published; see Actions for stabilization build status |
 | Debug build, JVM test, lint | Verified in GitHub Actions; user-observed device acceptance is documented separately in TESTING_REPORT.md |
+
+## Phase 2 / Task 1
+
+- Library paging/search/sort, index-only removal and SAF reauthorization: implemented; new device-level flows and v1 migration not yet verified on hardware.
+- Manual device profiles and read-only HTTP system probe: implemented; no real console checked. Installation and firmware capability remain `NotChecked`.
+- Automatic discovery, transfer, downloading and installation remain disabled or planned.

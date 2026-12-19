@@ -18,3 +18,8 @@
 - Recorded user-observed Debug APK launch, Dashboard display, and six-section navigation on Redmi Note 13 Pro 4G.
 - Recorded PKG library entry persistence across navigation and app relaunch, preservation of the original PKG location, and Arabic selection persistence across restart.
 - Documentation only. PS4 connectivity, transfer, installation, and console compatibility were not tested; Phase 2 was not started.
+
+## Phase 2 / Task 1
+
+- Added bounded PKG library pages, filename search, size sorting, index-only removal, read-access checks and explicit document reauthorization.
+- Added Room-backed manual device profiles and an explicit read-only NextGen system probe. No discovery, transfer or installation.

@@ -39,3 +39,7 @@ Device: **Redmi Note 13 Pro 4G**. The user manually tested an installed Debug AP
 8. The original PKG remained in its original location after being added to the library.
 
 This confirms the observed behavior on that device only. PS4 connectivity, PKG transfer, installation, and real-console compatibility were not tested. No Phase 2 work was performed.
+
+## Phase 2 / Task 1 qualification
+
+New JVM tests exercise endpoint validation, the exact bodyless system GET, redirect refusal and a bounded timeout with a mock HTTP server. Device acceptance from Phase 1 predates these changes. Verify migration using a populated v1 installation, duplicate imports, index removal with same source path and checksum, revoked/missing documents, picker cancellation, failed replacement leaving the old index, successful reauthorization, and Arabic layout on hardware. No real-console check has been performed.

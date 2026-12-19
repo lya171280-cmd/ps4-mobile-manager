@@ -7,3 +7,5 @@
 5. Validate actual compatibility on owner-authorized PS4 hardware; only then enable supported install actions. Add Keystore-backed credentials, redacted diagnostics, opt-in metadata backups and performance benchmarks before release.
 
 **Task 02 scope:** Complete the Phase 1 CI and device acceptance checks before beginning step 2. A downloadable debug artifact alone does not establish runtime acceptance.
+
+Phase 2 Task 1 covers the library and manual read-only probe only. Verify upgrade and SAF recovery on hardware before advancing to transfer work.

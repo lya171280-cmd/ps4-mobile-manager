@@ -12,6 +12,10 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
+import com.ps4mobile.manager.integration.*
+import com.ps4mobile.manager.library.DeviceProfile
+import com.ps4mobile.manager.storage.MissingDocumentName
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
@@ -36,16 +40,31 @@ class MainActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
-        val db = database ?: Room.databaseBuilder(applicationContext, LibraryDatabase::class.java, "library.db").build().also { database = it }
+        val db = database ?: Room.databaseBuilder(applicationContext, LibraryDatabase::class.java, "library.db").addMigrations(LibraryDatabase.MIGRATION_1_2).build().also { database = it }
         val library = db.packages()
         val docs = Documents(contentResolver)
         setContent {
-            val packages by library.observe().collectAsStateWithLifecycle(initialValue = emptyList())
+            var term by rememberSaveable { mutableStateOf("") }
+            var bySize by rememberSaveable { mutableStateOf(false) }
+            var pageNumber by rememberSaveable { mutableIntStateOf(0) }
+            var recovery by rememberSaveable { mutableStateOf<String?>(null) }
+            val packages by remember(term, bySize, pageNumber) { library.observe(term.trim(), bySize, 51, pageNumber.toLong() * 50) }.collectAsStateWithLifecycle(initialValue = emptyList())
+            val devices by remember { db.devices().observe() }.collectAsStateWithLifecycle(initialValue = emptyList())
+            val probe = remember { ReadOnlyProbe() }
+            val actions = rememberCoroutineScope()
             val snackbar = remember { SnackbarHostState() }
             val failure = stringResource(R.string.import_error)
+            val missingName = stringResource(R.string.missing_name)
             val picker = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
+                val old = recovery
+                recovery = null
                 if (uri != null) lifecycleScope.launch {
-                    try { library.save(docs.import(uri)) }
+                    try {
+                        val verified = docs.import(uri)
+                        if (old == null) { library.save(verified); term = ""; pageNumber = 0 }
+                        else library.replace(old, verified)
+                    }
+                    catch (_: MissingDocumentName) { snackbar.showSnackbar(missingName) }
                     catch (e: CancellationException) { throw e }
                     catch (e: Exception) { Log.w("PkgLibrary", "Import failed: ${e.javaClass.simpleName}"); snackbar.showSnackbar(failure) }
                 }
@@ -82,12 +101,32 @@ class MainActivity : AppCompatActivity() {
                                     when (page) {
                                         Page.Dashboard -> item { Button(onClick = { go(Page.Library) }) { Text(stringResource(R.string.library)) } }
                                         Page.Library -> {
-                                            item { Button(onClick = { picker.launch(arrayOf("*/*")) }) { Text(stringResource(R.string.add)) } }
+                                            item { Button(onClick = { recovery = null; picker.launch(arrayOf("*/*")) }) { Text(stringResource(R.string.add)) } }
+                                            item { OutlinedTextField(term, { term = it; pageNumber = 0 }, label = { Text(stringResource(R.string.search)) }, singleLine = true) }
+                                            item { TextButton(onClick = { bySize = !bySize; pageNumber = 0 }) { Text(stringResource(if (bySize) R.string.sort_size else R.string.sort_name)) } }
                                             if (packages.isEmpty()) item { Text(stringResource(R.string.empty)) }
-                                            items(packages, key = { it.uri }) { file -> Card(Modifier.fillMaxWidth()) { Column(Modifier.padding(16.dp)) {
+                                            items(packages.take(50), key = { it.uri }) { file -> Card(Modifier.fillMaxWidth()) { Column(Modifier.padding(16.dp)) {
                                                 Text(file.name)
                                                 Text(file.size?.let { stringResource(R.string.bytes, it) } ?: stringResource(R.string.unknown_size), style = MaterialTheme.typography.labelMedium)
+                                                var access by remember(file.uri) { mutableStateOf<Boolean?>(null) }
+                                                var refresh by remember(file.uri) { mutableIntStateOf(0) }
+                                                var confirm by remember { mutableStateOf(false) }
+                                                LaunchedEffect(file.uri, refresh) { access = docs.readable(file.uri) }
+                                                Text(stringResource(when (access) { true -> R.string.readable; false -> R.string.inaccessible; null -> R.string.checking }))
+                                                TextButton(onClick = { access = null; refresh++ }) { Text(stringResource(R.string.check_access)) }
+                                                if (access == false) TextButton(onClick = { recovery = file.uri; picker.launch(arrayOf("*/*")) }) { Text(stringResource(R.string.reselect)) }
+                                                TextButton(onClick = { confirm = true }) { Text(stringResource(R.string.remove_index)) }
+                                                if (confirm) AlertDialog(onDismissRequest = { confirm = false }, title = { Text(stringResource(R.string.remove_index)) }, text = { Text(stringResource(R.string.remove_explanation)) }, confirmButton = {
+                                                    TextButton(onClick = { confirm = false; actions.launch { library.remove(file.uri) } }) { Text(stringResource(R.string.remove_index)) }
+                                                }, dismissButton = { TextButton(onClick = { confirm = false }) { Text(stringResource(R.string.cancel)) } })
                                             } } }
+                                            item { Row {
+                                                TextButton(enabled = pageNumber > 0, onClick = { pageNumber-- }) { Text(stringResource(R.string.previous)) }
+                                                TextButton(enabled = packages.size > 50, onClick = { pageNumber++ }) { Text(stringResource(R.string.next)) }
+                                            } }
+                                        }
+                                        Page.Devices -> item {
+                                            DeviceSection(devices, probe, { profile -> actions.launch { db.devices().save(profile) }; Unit }, { profile -> actions.launch { db.devices().remove(profile) }; Unit })
                                         }
                                         Page.SettingsPage -> item {
                                             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {

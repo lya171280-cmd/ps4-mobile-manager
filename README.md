@@ -11,3 +11,5 @@ Minimum **API 26 (Android 8)** limits the legacy support matrix and provides a b
 See [architecture](ARCHITECTURE.md), [roadmap](DEVELOPMENT_ROADMAP.md), [status](FEATURE_STATUS.md), [tests](TESTING_REPORT.md), and [changelog](CHANGELOG.md).
 
 CI runs `:app:assembleDebug`, `:app:testDebugUnitTest`, and `:app:lintDebug` separately. After all three pass, download `ps4-mobile-manager-debug` from the workflow run. A green workflow does not replace device testing.
+
+Phase 2 Task 1 adds searchable PKG index pages and manual device profiles. Removing an entry never deletes its source. The explicit connection test sends one read-only request to the configured NextGen service on a trusted LAN; it does not attempt transfers, installation, or firmware checks.
